@@ -30,17 +30,17 @@ Restart Claude Code. Ketik `/studio` atau minta: "buatkan video motion graphic t
 ```
 Kamu: Buatkan video 15 detik tentang studio 8 kru
 Claude (Pak Raka): terima pesanan, catat brief
-Claude (Mbak Sasa): nanya SEKALIGUS — style apa? fokus naskah? rasio/platform? deliverable? -> KAMU JAWAB
+Claude (Mbak Sasa): nanya SEKALIGUS — style apa? output apa? (hanya yang belum kamu sebut) -> KAMU JAWAB
 Claude (Bang Dimas, mode konsep): 1 kalimat konsep hook
 Claude (Kak Nala): naskah dari konsep itu
 Claude (Bang Dimas, mode storyboard): storyboard dari naskah, 1 kalimat = 1 scene
 Claude (Mas Ojan): tanya suara siapa (kasih 3 saran) -> KAMU PILIH -> VO
-Claude (Kak Tari): scene.html + contact sheet 8 frame
-Claude (Pak Gun): render -> project/out.mp4 (atau file projek kalau itu deliverable-mu)
+Claude (Kak Tari): scene.html + contact sheet 3 frame (awal/tengah/akhir)
+Claude (Pak Gun): export -> project/out.mp4 | preview -> 3 frame still | zip -> project.zip (tanpa render)
 Kamu: revisi? -> Rini teruskan ke kru yang bersangkutan saja
 ```
 
-Hanya 2 ronde tanya dalam satu video: ronde 1 = style + fokus naskah + rasio/platform + deliverable (export / preview / file projek); ronde 2 = suara siapa. Konsep, naskah, storyboard, contact sheet, dan VO tidak perlu disetujui dulu — dikerjakan terus sampai deliverable selesai. Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi default 15 detik.
+Hanya 2 ronde tanya dalam satu video: ronde 1 = style + output (export / preview / zip) — hanya yang belum kamu sebut di pesanan; ronde 2 = suara siapa. Konsep, naskah, storyboard, contact sheet, dan VO tidak perlu disetujui dulu — dikerjakan terus sampai output selesai. Output ditentukan sebelum kerja berat: zip = jangan render apa-apa; preview = cukup 3 frame; export = langsung render MP4 tanpa preview wajib. Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi default 15 detik.
 
 ## Bank style (7 gaya, 1 gaya per video)
 
@@ -78,6 +78,11 @@ studio/
   CREW.md                         # gabungan 8 file kru (bacaan saja)
   TEST-LOG.md                     # log pengujian
 ```
+
+## Update skill yang sudah terpasang
+
+- Di Claude Code: `/plugin update studio@studio-marketplace`, lalu restart Claude Code.
+- Di claude.ai web: hapus skill lama, lalu upload ulang `studio-web.zip` versi terbaru (Customize → Skills → + Add → Upload skill). Versi web lama (sebelum v1.0.5) masih berisi gate persetujuan tiap tahap — wajib diganti kalau kamu pakai web.
 
 ## Catatan
 

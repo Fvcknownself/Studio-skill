@@ -30,7 +30,7 @@ Alasannya: render mengambil screenshot per frame (`t = 0, 1/30, 2/30, ...`). Kal
 
 ## Aturan 4: cek sebelum render full
 
-Jalankan contact sheet dulu (8 frame):
+Jalankan contact sheet dulu (3 frame: awal, tengah, akhir):
 
 ```
 node $SKILL_DIR/scripts/render.mjs --frames-only --scene project/scene.html --out project/contact-sheet --duration 15
@@ -40,7 +40,7 @@ Perbaiki kalau: teks terpotong, elemen keluar canvas, frame hitam/kosong, atau f
 
 Perhatian: jangan fade opacity ke 0 di awal scene. Frame di `t` = awal scene harus sudah terlihat penuh — kalau opacity mulai dari 0, frame pertama jadi kosong/hitam. Animasikan posisi (translateY) saja, opacity tetap 1.
 
-Baru setelah contact sheet disetujui user, render full:
+Contact sheet ini cek sendiri oleh animator — BUKAN persetujuan user. Setelah 3 frame beres, langsung render full (kalau output = export):
 
 ```
 node $SKILL_DIR/scripts/render.mjs --scene project/scene.html --audio project/voice.mp3 --out project/out.mp4 --fps 30 --duration 15 --width 720 --height 1280

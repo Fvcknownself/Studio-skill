@@ -6,6 +6,12 @@
  *   node render.mjs --scene project/scene.html --out project/out.mp4 --fps 30 --duration 15 --width 720 --height 1280 [--audio project/voice.mp3]
  *   node render.mjs --frames-only --scene project/scene.html --out project/contact-sheet --duration 15 --width 720 --height 1280
  *
+ * Aturan audio (perbaikan v1.0.5 — dulu pakai -shortest, VO kepotong kalau lebih panjang dari video):
+ *   Durasi audio diukur dulu pakai ffprobe. Kalau VO lebih panjang dari video, video DIPERPANJANG
+ *   (frame akhir ditahan) supaya VO tidak kepotong. Kalau VO lebih pendek, audio di-pad dengan
+ *   hening (apad) sampai sepanjang video. Jadi durasi akhir = yang terpanjang dari keduanya,
+ *   dan tidak ada yang kepotong.
+ *
  * Prinsip: scene.html HARUS membaca waktu dari query ?t= (detik).
  *   scene.html?t=2.5  -> frame di detik 2.5
  * Render deterministik: t yang sama = frame yang sama. Jangan pakai Date.now().
@@ -86,6 +92,12 @@ async function screenshotOne(chrome, sceneUrl, t, width, height, outFile) {
   ]);
 }
 
+async function probeDuration(file) {
+  const { stdout } = await execFileAsync("ffprobe", ["-v", "error", "-show_entries", "format=duration",
+    "-of", "default=noprint_wrappers=1:nokey=1", file]);
+  return parseFloat(String(stdout).trim());
+}
+
 async function main() {
   const a = parseArgs();
   if (!a.scene) throw new Error("Wajib: --scene project/scene.html");
@@ -97,17 +109,31 @@ async function main() {
   const out = a.out || (framesOnly ? "contact-sheet" : "out.mp4");
   const sceneAbs = path.resolve(a.scene);
   const sceneUrl = "file://" + sceneAbs;
+  // Durasi akhir = yang terpanjang antara video dan VO (kalau ada), supaya tidak ada yang kepotong.
+  let outDur = duration;
+  let audioAbs = null;
+  if (a.audio && !framesOnly) {
+    audioAbs = path.resolve(a.audio);
+    try {
+      const audioDur = await probeDuration(audioAbs);
+      if (Number.isFinite(audioDur) && audioDur > outDur + 0.05) {
+        console.log(`VO ${audioDur.toFixed(2)} dtk lebih panjang dari video ${duration} dtk — video diperpanjang dengan frame akhir ditahan, supaya VO tidak kepotong.`);
+        outDur = audioDur;
+      }
+    } catch { /* ffprobe gagal — lanjut apa adanya, tanpa -shortest */ }
+  }
   const tmp = await fs.mkdtemp(path.join(process.cwd(), ".render-"));
   try {
     const chrome = await findChrome();
-    // Frame yang diambil: contact sheet 8 frame, full render fps*duration frame
+    // Frame yang diambil: contact sheet 3 frame (awal/tengah/akhir), full render fps*outDur frame.
+    // Frame tambahan di luar durasi video memakai t=duration (frame akhir ditahan).
     const times = framesOnly
-      ? [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 0.999].map((f) => +(f * duration).toFixed(3))
-      : Array.from({ length: Math.round(fps * duration) }, (_, i) => +(i / fps).toFixed(3));
-    console.log(`Render ${times.length} frame (${width}x${height}, ${fps}fps, ${duration} dtk) dari ${sceneAbs}`);
+      ? [0, 0.5, 0.999].map((f) => +(f * duration).toFixed(3))
+      : Array.from({ length: Math.round(fps * outDur) }, (_, i) => +(i / fps).toFixed(3));
+    console.log(`Render ${times.length} frame (${width}x${height}, ${fps}fps, ${outDur.toFixed(2)} dtk) dari ${sceneAbs}`);
     for (let i = 0; i < times.length; i++) {
       const file = path.join(tmp, `f${String(i).padStart(4, "0")}.png`);
-      await screenshotOne(chrome, sceneUrl, times[i], width, height, file);
+      await screenshotOne(chrome, sceneUrl, Math.min(times[i], duration), width, height, file);
       if ((i + 1) % 30 === 0 || i === times.length - 1) console.log(`  frame ${i + 1}/${times.length} (t=${times[i]})`);
     }
     if (framesOnly) {
@@ -118,20 +144,19 @@ async function main() {
       console.log(`Contact sheet tersimpan di ${out}/ (${times.length} frame)`);
       return;
     }
-    // Rangkai PNG -> MP4
+    // Rangkai PNG -> MP4 (tanpa -shortest: durasi akhir = outDur, audio pendek di-pad hening)
     const outAbs = path.resolve(out);
     await fs.mkdir(path.dirname(outAbs), { recursive: true });
     const pattern = path.join(tmp, "f%04d.png");
-    if (a.audio) {
-      const audioAbs = path.resolve(a.audio);
+    if (audioAbs) {
       await run("ffmpeg", ["-y", "-framerate", String(fps), "-i", pattern, "-i", audioAbs,
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-shortest", outAbs]);
+        "-af", "apad", "-t", String(outDur), outAbs]);
     } else {
       await run("ffmpeg", ["-y", "-framerate", String(fps), "-i", pattern,
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", outAbs]);
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-t", String(outDur), outAbs]);
     }
-    console.log(`Selesai: ${outAbs}`);
+    console.log(`Selesai: ${outAbs} (${outDur.toFixed(2)} dtk)`);
   } finally {
     await fs.rm(tmp, { recursive: true, force: true });
   }
