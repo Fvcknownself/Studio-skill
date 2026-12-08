@@ -24,6 +24,22 @@ project/
   review.md       # tahap 9
 ```
 
+## Tanya user — hanya 5 hal, 2 ronde
+
+Jangan terlalu sering tanya. AskUserQuestion HANYA untuk 5 hal ini, tidak ada yang lain:
+
+1. **Style** — gaya mana dari bank (tawarkan 7 gaya).
+2. **Fokus naskah** — naskah ini fokus ke apa (1 hal yang paling penting).
+3. **Rasio video / platform** — video untuk platform apa (Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080). Durasi default 15 detik, user boleh sebut lain di jawaban yang sama.
+4. **Suara siapa** — suara VO mana (tahap 6).
+5. **Deliverable** — mau terima apa: **export** (MP4 final penuh), **preview** (contact sheet + klip preview 3 detik, tanpa render penuh), atau **file projek** (brief + naskah + storyboard + scene/proyek Lemo + VO, tanpa MP4).
+
+Hanya ada **2 ronde tanya** dalam satu video:
+- **Ronde 1 (tahap 2):** style + fokus naskah + rasio/platform + deliverable — 4 pertanyaan sekaligus, satu kali tanya.
+- **Ronde 2 (tahap 6):** suara siapa — satu kali tanya.
+
+Di luar 2 ronde itu, **jangan tanya user apa-apa dan jangan berhenti menunggu persetujuan**. Konsep, naskah, storyboard, contact sheet, VO, dan video jadi TIDAK perlu disetujui dulu — kerjakan terus sampai deliverable selesai, tunjukkan hasilnya sekalian saat menyerahkan. Kalau user tidak suka, dia akan minta revisi sendiri (tahap 9). Kalau ada yang belum jelas di tengah jalan, putuskan sendiri dengan akal sehat berdasarkan brief — jangan tanya.
+
 ## Path — baca dulu, ini mengikat semua kru
 
 Dua folder ini lokasinya beda-beda di tiap instalasi, jadi jangan ditebak:
@@ -41,7 +57,7 @@ Baca `references/style-guide.md` sebelum tahap 3 — di situ ada tabel mesin per
 - Gaya bermesin **Lemo `core/render`** (2.5D Pixel Art, Claymotion 3D, 3D Isometrik, 16-bit Pixel RPG, Pixel Engineering): animator TIDAK membuat `scene.html`. Dia membuat proyek Lemo (`main.js` + `index.html`, kontrak `window.READY` / `window.render(t)` / `window.DUR`), dan operator-render me-render lewat `core/render`, bukan `render.mjs`. Ikuti bagian Engine di `STYLE.md` gaya itu.
 - Gaya bermesin **HTML Studio** (Swiss Motion, Cartoon preview bank): animator membuat `project/scene.html` mandiri mengikuti `references/render-guide.md`, dan operator-render me-render lewat `scripts/render.mjs`.
 
-Kalau gaya di brief tidak ada di tabel itu, berhenti dan tanyakan ke user — jangan menebak mesinnya.
+Kalau gaya di brief tidak ada di tabel itu, putuskan sendiri gaya terdekat dari bank — jangan tanya user.
 
 ## Alur — jangan dilompati, jangan diparalelkan
 
@@ -50,26 +66,23 @@ Panggil subagent `kepala-studio`. Kirim 1 kalimat user apa adanya.
 Output: `project/brief.md` (bagian Pesanan).
 Jangan lanjut sebelum brief tertulis.
 
-### 2. Tanya brief — produser
+### 2. Tanya brief — produser (RONDE TANYA 1 dari 2)
 Panggil subagent `produser`. Kirim isi `project/brief.md`.
-Tugasnya: tanyakan ke user — videonya tentang apa? Mau style yang mana? Durasi berapa? Untuk platform apa (Shorts/TikTok/Reels)?
+Tugasnya: susun 4 pertanyaan — (1) style yang mana, (2) fokus naskah, (3) rasio/platform (+ durasi kalau user mau sebut), (4) deliverable (export / preview / file projek).
 
-**STOP. Tanyakan ke user lewat AskUserQuestion, tunggu jawaban. Jangan menebak, jangan lanjut ke tahap 3.**
-Setelah user jawab, simpan jawabannya ke `project/brief.md`.
+Tanyakan ke user lewat AskUserQuestion SEKALIGUS, satu ronde, tunggu jawaban. Setelah user jawab, simpan jawabannya ke `project/brief.md`. Ini SATU-SATUNYA ronde tanya sebelum video jadi, kecuali suara di tahap 6.
 
 ### 3. Konsep hook — sutradara (mode konsep)
 Panggil subagent `sutradara` dengan mode konsep. Kirim `project/brief.md`.
 Tugasnya: 1 ide konsep dalam 1 kalimat (hook + janji). Bukan storyboard lengkap, bukan naskah — hanya 1 kalimat konsep.
 Output: tulis ke `project/brief.md` bagian Konsep.
-
-**STOP. Tunjukkan 1 kalimat konsep itu ke user, tunggu user setuju. Kalau user minta ubah, kirim revisinya ke sutradara saja.**
+Langsung lanjut ke tahap 4 — jangan tanya user, jangan tunggu persetujuan konsep.
 
 ### 4. Naskah — penulis-naskah
 Panggil subagent `penulis-naskah`. Kirim `project/brief.md` (termasuk bagian Konsep).
-Tugasnya: tulis naskah VO lengkap dari konsep itu. Kalimat pertama harus hook dari konsep. Timestamp per kalimat diperkirakan dari jumlah kata (~2,2 kata per detik).
+Tugasnya: tulis naskah VO lengkap dari konsep itu, dengan fokus naskah dari brief. Kalimat pertama harus hook dari konsep. Timestamp per kalimat diperkirakan dari jumlah kata (~2,2 kata per detik).
 Output: `project/script.md` — naskah VO per kalimat dengan timestamp.
-
-**STOP. Tunjukkan naskah ke user, tunggu user setuju.**
+Langsung lanjut ke tahap 5 — jangan tanya user, jangan tunggu persetujuan naskah.
 
 ### 5. Storyboard dari naskah — sutradara (mode storyboard)
 Panggil subagent `sutradara` lagi, kali ini dengan mode storyboard. Kirim `project/brief.md` + `project/script.md`.
@@ -77,16 +90,14 @@ Tugasnya: terjemahkan naskah jadi storyboard, 1 kalimat = 1 scene. Tiap scene: w
 Output: `project/storyboard.md`.
 
 Aturan mode ini: sutradara **dilarang mengubah kata-kata naskah**. Kalau ada kalimat yang susah divisualkan, dia harus melaporkan ke kamu (lewat hasil kerjanya) dan kamu yang meneruskannya ke penulis-naskah untuk diubah — jangan dia ubah sendiri.
+Langsung lanjut ke tahap 6 — jangan tanya user, jangan tunggu persetujuan storyboard.
 
-**STOP. Tunjukkan storyboard ke user (ringkas, per scene), tunggu user setuju. Kalau user minta ubah visual, kirim ke sutradara. Kalau user minta ubah kata, kirim ke penulis-naskah, lalu storyboard dibuat ulang dari naskah yang baru.**
-
-### 6. Suara — sound-engineer
+### 6. Suara — sound-engineer (RONDE TANYA 2 dari 2)
 Panggil subagent `sound-engineer`. Kirim `project/script.md` + `project/brief.md`.
-Tugasnya berurutan: (a) susun 3 saran suara (Arsal / Finn / alternatif — lihat file agent-nya), **STOP, tanyakan ke user lewat AskUserQuestion suara siapa yang dipakai, tunggu jawaban** — jangan generate sebelum user memilih, kecuali brief sudah menyebut suara; (b) generate VO ElevenLabs pakai `scripts/voice.mjs` dengan voice ID pilihan user, model Flash dulu; (c) kalau ElevenLabs tidak ada (tidak ada API key, kuota habis, atau API error), sound-engineer harus coba buat sendiri dulu (konektor ElevenLabs Muse kalau dijalankan di Muse, atau TTS sistem kalau ada) dan mencatat sumbernya dengan jujur di brief — kalau tidak ada satupun yang bisa, **STOP, tanyakan ke user**: kasih API key / tunggu reset kuota, atau kamu rekam/upload VO sendiri, atau lanjut dulu tanpa VO.
+Tugasnya berurutan: (a) susun 3 saran suara (Arsal / Finn / alternatif — lihat file agent-nya), tanyakan ke user lewat AskUserQuestion suara siapa yang dipakai, tunggu jawaban — jangan generate sebelum user memilih, kecuali brief sudah menyebut suara; (b) generate VO ElevenLabs pakai `scripts/voice.mjs` dengan voice ID pilihan user, model Flash dulu; (c) kalau ElevenLabs tidak ada (tidak ada API key, kuota habis, atau API error), sound-engineer harus coba buat sendiri dulu (konektor ElevenLabs kalau dijalankan di Muse, atau TTS sistem kalau ada) dan mencatat sumbernya dengan jujur di brief — kalau tidak ada satupun yang bisa, lanjut TANPA VO dan catat di brief ("tanpa VO — ElevenLabs tidak tersedia"), jangan tanya user, jangan berhenti.
 Output: `project/voice.mp3` + pilihan musik/SFX + suara yang dipakai dan sumbernya di `project/brief.md` (bagian Audio).
 Verifikasi: file ada, durasi masuk akal, bisa diputar (`ffprobe`).
-
-**STOP. Putarkan / sebutkan durasi VO + suara yang dipakai ke user, tunggu user setuju.**
+Langsung lanjut ke tahap 7 — jangan tunggu persetujuan VO.
 
 ### 7. Animasi — animator
 Panggil subagent `animator`. Kirim `project/brief.md` + `project/storyboard.md` + `project/script.md` + path absolut SKILL_DIR dan STYLES_DIR.
@@ -95,15 +106,16 @@ Output — tergantung mesin gaya yang dipilih (lihat "Mesin" di atas):
 - Lemo `core/render`: proyek Lemo (`main.js` + `index.html`) mengikuti bagian Engine di `STYLE.md` gaya itu — bukan `scene.html`.
 Style video sudah ditanyakan Mbak Sasa di tahap 2 dan tercatat di brief — animator tidak menanyakan style lagi, dia membaca style dari brief + style-guide.
 Animator harus render contact sheet: 8 frame (awal, 1/4, 1/2, 3/4, akhir + 3 momen kunci) pakai `scripts/render.mjs --frames-only` (HTML) atau still Lemo (Lemo).
+Langsung lanjut ke tahap 8 — jangan tunggu persetujuan contact sheet. Kalau deliverable di brief = **preview**, berhenti di sini: serahkan contact sheet + klip preview 3 detik (scene pertama) sebagai hasil akhir, jangan render penuh.
 
-**STOP. Tunjukkan contact sheet ke user, tunggu user setuju. Jangan render full sebelum ini disetujui.**
-
-### 8. Render — operator-render
+### 8. Render + serahkan — operator-render
 Panggil subagent `operator-render`. Kirim `project/scene.html` (HTML) atau proyek Lemo (Lemo) + `project/voice.mp3` + `project/brief.md` + path absolut SKILL_DIR.
-Output: `project/out.mp4` — jalankan `scripts/render.mjs` (HTML) atau `core/render` (Lemo), sesuai mesin gaya yang dipilih.
-Verifikasi: `ffprobe` durasi sesuai brief, video + audio ada, ukuran masuk akal, tonton 3 frame (awal/tengah/akhir) sebelum diserahkan.
-
-**STOP. Serahkan `project/out.mp4` ke user, tunggu user bilang oke atau minta revisi.**
+Output — tergantung deliverable di brief:
+- **export:** `project/out.mp4` — jalankan `scripts/render.mjs` (HTML) atau `core/render` (Lemo), sesuai mesin gaya yang dipilih.
+- **file projek:** tidak ada render — serahkan file-file projek (`brief.md`, `script.md`, `storyboard.md`, `scene.html` atau proyek Lemo, `voice.mp3` kalau ada).
+- **preview:** sudah selesai di tahap 7, tahap ini dilewati.
+Verifikasi (export): `ffprobe` durasi sesuai brief, video + audio ada, ukuran masuk akal, tonton 3 frame (awal/tengah/akhir) sebelum diserahkan.
+Serahkan hasilnya ke user beserta ringkasan singkat (durasi, gaya, suara). Jangan tunggu user bilang oke — tugas selesai saat deliverable diserahkan. Kalau user minta revisi, masuk tahap 9.
 
 ### 9. Revisi — editor
 Hanya kalau user minta revisi. Panggil subagent `editor`. Kirim `project/review.md` (tulis dulu permintaan revisi user di file itu, per poin, dengan timestamp/scene yang dimaksud) + file yang relevan saja.
@@ -112,10 +124,8 @@ Setelah revisi selesai, ulangi tahap 8 (render ulang), lalu serahkan lagi.
 
 ## Aturan keras
 
-- Jangan tulis naskah sebelum konsep hook disetujui user.
-- Jangan tulis storyboard sebelum naskah disetujui user.
-- Jangan tulis kode animasi sebelum storyboard + naskah disetujui user.
-- Jangan lanjut ke tahap berikutnya kalau tahap sebelumnya belum disetujui.
+- Urutan wajib: konsep dulu, baru naskah, baru storyboard, baru animasi. Jangan tulis naskah sebelum konsep ditulis. Jangan tulis storyboard sebelum naskah ditulis. Jangan tulis kode animasi sebelum storyboard + naskah ditulis.
+- **Hanya 2 ronde tanya** (lihat "Tanya user" di atas): ronde 1 = style + fokus naskah + rasio/platform + deliverable; ronde 2 = suara siapa. Di luar itu jangan tanya user dan jangan berhenti menunggu persetujuan — kerjakan terus sampai deliverable selesai.
 - Jangan kirim "lanjutkan dari tadi" ke subagent. Selalu kirim file yang dia butuhkan + tugas yang spesifik, termasuk mode yang dipakai (untuk sutradara: mode konsep atau mode storyboard).
 - 1 kru = 1 output = 1 file per panggilan. Animator dilarang ubah naskah. Render dilarang ubah animasi. Sutradara mode storyboard dilarang ubah kata naskah. Penulis naskah dilarang ubah storyboard.
 - Path `scripts/...` dan `references/...` selalu berarti di dalam SKILL_DIR; `styles/...` selalu berarti di dalam STYLES_DIR. Jangan menebak lokasi lain — pakai path absolut yang dikirim orchestrator di pesan delegasi.
@@ -126,4 +136,4 @@ Setelah revisi selesai, ulangi tahap 8 (render ulang), lalu serahkan lagi.
 
 ## Kalau user hanya bilang "buatkan video tentang X"
 
-Jangan langsung ke tahap 3. Jalankan tahap 1-2 dulu: terima pesanan, tanya brief. Satu kalimat bukan brief yang cukup.
+Jangan langsung ke tahap 3. Jalankan tahap 1-2 dulu: terima pesanan, tanya brief (4 pertanyaan ronde 1). Satu kalimat bukan brief yang cukup.

@@ -55,5 +55,11 @@ Urutan diubah ke jalan tengah: hook/konsep dulu (sutradara, mode konsep) → nas
 
 ## Yang belum diuji
 - VO ElevenLabs (`voice.mjs`) — butuh `ELEVENLABS_API_KEY` + voice ID, belum dijalankan di tes ini.
-- Alur penuh lewat Claude Code (8 subagent + approval gate) — skill-nya sudah ditulis, tapi belum dijalankan di Claude Code (kamu pakai Muse, bukan Claude Code).
+- Alur penuh lewat Claude Code (8 subagent, 2 ronde tanya) — skill-nya sudah ditulis, tapi belum dijalankan di Claude Code (kamu pakai Muse, bukan Claude Code).
 - Render 60 detik — demo ini 15 detik; 60 detik akan 4x lebih lama (~10 menit di VM ini, ~0,4 detik/frame).
+
+## Kurangi AskUserQuestion — 8 Des 2026 ~19:52 WIB (v1.0.3)
+- AskUserQuestion sekarang HANYA untuk 5 hal, dalam 2 ronde: ronde 1 (tahap 2) = style + fokus naskah + rasio/platform + deliverable (export / preview / file projek); ronde 2 (tahap 6) = suara siapa. Semua gate persetujuan lain dihapus: konsep, naskah, storyboard, contact sheet, VO, dan video jadi tidak perlu disetujui dulu — kerjakan terus sampai deliverable selesai, revisi hanya kalau user minta (tahap 9).
+- Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi default 15 detik (bukan pertanyaan sendiri).
+- Kalau ElevenLabs tidak tersedia, lanjut tanpa VO dan catat di brief — tidak tanya user lagi.
+- File diubah: SKILL.md (bagian "Tanya user" + semua tahap + Aturan keras), produser.md (tepat 4 pertanyaan), animator.md (deliverable preview), operator-render.md (bercabang per deliverable), kepala-studio.md (template brief: fokus naskah, rasio/platform, deliverable), sound-engineer.md (fallback tanpa VO), CREW.md dibuat ulang.

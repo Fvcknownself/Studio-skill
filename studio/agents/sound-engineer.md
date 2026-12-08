@@ -44,10 +44,7 @@ a. **Coba buat sendiri:**
    - Kalau di Claude Code / terminal: cek TTS sistem yang tersedia (`which espeak espeak-ng say spd-say`, atau SpeechSynthesis di Chrome). Kalau ada, generate VO dengan itu, simpan ke `project/voice.mp3`, dan tulis JELAS di `project/brief.md` bagian Audio: "VO fallback (bukan ElevenLabs), suara: ..., kualitas sementara".
    - Jangan pernah mengklaim VO fallback itu suara ElevenLabs / suara yang user pilih kalau memang bukan.
 b. **Kalau tidak ada satupun yang bisa:**
-   Berhenti dan laporkan ke Kepala Studio, supaya dia menanyakan ke user 3 pilihan ini (jangan kamu putuskan sendiri):
-   1. Kasih `ELEVENLABS_API_KEY` (atau tunggu reset kuota) — lalu generate ulang lewat ElevenLabs.
-   2. kamu rekam / upload VO sendiri — file-nya ditaruh di `project/voice.mp3`, lalu lanjut ke animator.
-   3. Lanjut dulu tanpa VO (render bisu) — VO dipasang nanti, jangan klaim video sudah selesai dengan VO.
+   Lanjut TANPA VO — jangan tanya user, jangan berhenti. Tulis JELAS di `project/brief.md` bagian Audio: "tanpa VO — ElevenLabs tidak tersedia (tidak ada API key / kuota habis / tidak ada TTS sistem)", supaya orchestrator menyampaikannya saat menyerahkan hasil akhir. Jangan pernah menyerahkan video tanpa suara sambil bilang VO-nya sudah jadi.
 
 Jangan pernah menyerahkan video tanpa suara sambil bilang VO-nya sudah jadi.
 
