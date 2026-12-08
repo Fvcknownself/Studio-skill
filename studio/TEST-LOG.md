@@ -1,0 +1,44 @@
+# Test Log — Rute A, 6 Des 2026 ~18:20 WIB
+
+## Yang diuji
+Demo 15 detik `examples/demo-15detik/` — 4 scene, Bento Editorial biru, tanpa VO.
+
+## Hasil
+- Contact sheet: 8 frame, OK. Ditemukan 2 bug saat tes, sudah diperbaiki:
+  1. `render.mjs` frames-only: frame terakhir salah hitung jadi t=224.85 (seharusnya 14.985). Diperbaiki: fraksi terakhir 0.999 x durasi.
+  2. `scene.html`: fade opacity ke 0 di awal scene bikin frame pertama kosong (5,3 KB). Diperbaiki: opacity tetap 1, animasi hanya translateY. Aturan ini ditambahkan ke `references/render-guide.md`.
+- Full render: 450 frame, 30fps, 720x1280, durasi 15.000000 detik, 205 KB, `ffprobe` OK.
+- Cek visual MP4 (frame ke-30 / 210 / 390): Scene 1 "1 KALIMAT MASUK" + 8 tile kru, Scene 3 "8 KRU KERJA", Scene 4 "SEKALI INSTALL" — semua terbaca, tidak ada frame hitam/kosong.
+- `node --check` render.mjs + voice.mjs: OK.
+
+## Kendala environment (VM ini, bukan skill-nya)
+- `npx playwright install chromium` gagal 2x: download putus di 90% (server closed connection, cdn.playwright.dev).
+- Solusi yang berhasil: `curl -L` langsung ke URL zip yang sama, 125 MB selesai 100% dalam 51 detik, lalu `CHROME_PATH` ke `chrome-headless-shell`. `render.mjs` sudah diubah: prioritas CHROME_PATH dulu, lalu Chrome di PATH, baru Playwright (dan hanya kalau browser-nya benar-benar ada).
+- Chrome bawaan Muse (`/opt/meta-chromium/chrome`) tidak bisa dipakai: butuh Hatch WebGL domain policy.
+
+## Update urutan — 6 Des 2026 ~18:30 WIB (keputusan kamu)
+Urutan diubah ke jalan tengah: hook/konsep dulu (sutradara, mode konsep) → naskah (penulis naskah, dari konsep) → storyboard dari naskah (sutradara, mode storyboard, 1 kalimat = 1 scene, dilarang ubah kata naskah). Alasan: cerita dipimpin naskah, tapi hook visual tetap dari sutradara. File yang diubah: SKILL.md (tahap 3-5, total 9 tahap), sutradara.md (2 mode), penulis-naskah.md (input brief+konsep), kepala-studio.md (template brief + bagian Konsep), editor.md (revisi kata → naskah lalu storyboard dibuat ulang), demo brief.md, README.md, BLUEPRINT.md. Demo 15 detik tidak perlu render ulang — file hasil akhirnya (brief/script/storyboard/scene/out.mp4) sudah konsisten dengan urutan baru.
+
+## Update Mas Ojan — 6 Des 2026 ~18:34 WIB (permintaan kamu)
+- Mas Ojan sekarang tanya dulu suara siapa (kasih 3 saran: Arsal, Finn, Putra/Vidi/Maya), tunggu user pilih, baru generate. Sebelumnya langsung generate tanpa tanya.
+- Kalau tidak ada ElevenLabs: coba buat sendiri dulu (konektor ElevenLabs Muse / TTS sistem), catat jujur di brief kalau itu VO fallback; kalau tidak bisa, berhenti dan tanya user: kasih API key, rekam/upload VO sendiri, atau lanjut tanpa VO. Jangan pernah klaim VO fallback itu ElevenLabs.
+- Catatan kuota: VO ORICO 5 Des 2026 menyisakan 17 kredit dari 10.000 — voice.mjs sekarang memperingatkan soal error kuota dan melarang ulang model yang sama.
+- File diubah: sound-engineer.md, SKILL.md tahap 6, voice.mjs, README.md.
+
+## Update Kak Tari — 6 Des 2026 ~18:38 WIB (permintaan kamu, lalu DIBATALKAN ~18:41 WIB)
+- Sempat diubah: Kak Tari tanya dulu style gerak sebelum menulis kode (3 saran: Halus/Smooth, Pop/Energik, Minimal/Clean).
+- Dibatalkan atas keputusan kamu: style sudah ditanyakan Mbak Sasa di awal, jadi biar Mbak Sasa saja yang tanya style. Kak Tari kembali ke versi awal — tidak menanyakan style lagi, dia membaca style dari brief + style-guide. Kalau style di brief tidak jelas, dia laporkan ke Kepala Studio supaya diteruskan ke Mbak Sasa, bukan tanya langsung ke user.
+- File dikembalikan: animator.md, SKILL.md tahap 7, kepala-studio.md, demo brief.md, README.md.
+
+## Update storyboard — 6 Des 2026 ~18:54 WIB (permintaan kamu)
+- Setiap scene di storyboard sekarang WAJIB punya Latar + Karakter (bukan cuma teks/visual). Sutradara mode storyboard diubah: tiap scene tulis latar (tempat + elemen background) dan karakter (siapa, lagi ngapain, ekspresi/pose, posisi). Kalau tidak ada karakter, tulis "Karakter: —".
+- Demo storyboard diperbarui dengan contohnya: daftar Karakter di atas (Pak Raka, 8 kru, Claude sendirian) + Latar/Karakter per scene (lobi, ruang gelap, peta kantor, bioskop preview).
+
+## Bank style — 7 Des 2026 ~10:41 WIB (keputusan kamu)
+- Bank dibuat di `studio-skill/styles/` (1 paket dengan skill, bukan terpisah). Isi awal direncanakan 4 gaya, lalu kamu membuang 3: Tenang Editorial, Cepat Pop, Sinematik Kamera (folder preview-nya dipindah ke Trash, bisa dipulihkan 30 hari sampai 6 Jan 2027).
+- Bank sekarang hanya 1 gaya: `styles/lemo-hd2d/` — STYLE.md (aturan lengkap dari Lemo hd-2d), preview-15detik.mp4 (film Lemo 15 detik), still-terbaik.jpg, TREATMENT.md. Mbak Sasa tidak lagi menanyakan style; style-guide.md lama (Bento Editorial) diganti jadi pengarah ke bank.
+
+## Yang belum diuji
+- VO ElevenLabs (`voice.mjs`) — butuh `ELEVENLABS_API_KEY` + voice ID, belum dijalankan di tes ini.
+- Alur penuh lewat Claude Code (8 subagent + approval gate) — skill-nya sudah ditulis, tapi belum dijalankan di Claude Code (kamu pakai Muse, bukan Claude Code).
+- Render 60 detik — demo ini 15 detik; 60 detik akan 4x lebih lama (~10 menit di VM ini, ~0,4 detik/frame).

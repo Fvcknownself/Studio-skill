@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JS Engine — Player</title>
+<style>
+  /* WADAH SAJA. File ini bukan scene-nya.
+     - Tidak ada gambar, teks, warna, atau animasi di sini.
+     - Semua yang terlihat digambar oleh scene.js di <canvas>.
+     - Semua gerak kamera ada di camera.js.
+     Kalau file ini dibuka tanpa scene.js, layarnya kosong — itu benar. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 720px; height: 1280px; overflow: hidden; background: #f6e8d4; }
+  canvas { display: block; width: 720px; height: 1280px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="720" height="1280"></canvas>
+<!-- Urutan penting: camera.js dulu (global Camera), baru scene.js (window.render). -->
+<script src="camera.js"></script>
+<script src="scene.js"></script>
+<script>
+  // Bootstrap tipis: baca waktu dari ?t= (detik), gambar 1 frame, tandai siap.
+  // Render deterministik: ?t=1.5 selalu menghasilkan frame yang sama.
+  (function () {
+    var t = parseFloat(new URLSearchParams(location.search).get("t") || "0");
+    window.render(t);
+    window.READY = true;
+  })();
+</script>
+</body>
+</html>

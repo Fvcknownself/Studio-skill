@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:720px; height:1280px; overflow:hidden; background:#f4f9fe; font-family: Georgia, 'Times New Roman', serif; color:#0f2040; }
+  .scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:64px 48px; text-align:center; opacity:0; }
+  .kicker { font-family: system-ui, sans-serif; font-size:28px; letter-spacing:6px; color:#1f53b8; text-transform:uppercase; margin-bottom:24px; }
+  h1 { font-size:96px; line-height:1.05; font-weight:700; }
+  h1 .blue { color:#1f53b8; }
+  h1 .red { color:#c0392b; }
+  p { font-family: system-ui, sans-serif; font-size:36px; line-height:1.4; color:#33475e; margin-top:28px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:36px; width:100%; }
+  .tile { background:#fff; border:2px solid #dbe7f5; border-radius:20px; padding:22px 12px; font-family: system-ui, sans-serif; font-size:30px; font-weight:700; }
+  .tile span { display:block; font-size:22px; font-weight:400; color:#1f53b8; margin-top:6px; }
+  .dark { background:#16233d; color:#f4f9fe; }
+  .dark p { color:#c9d8ee; }
+  .num { font-family: system-ui, sans-serif; font-size:24px; letter-spacing:4px; color:#1f53b8; margin-bottom:16px; }
+  .cta { background:#1f53b8; color:#fff; border-radius:24px; padding:28px 36px; font-family: system-ui, sans-serif; font-size:34px; font-weight:700; margin-top:32px; }
+</style>
+</head>
+<body>
+  <div class="scene" id="s1">
+    <div class="kicker">Studio &middot; 01 / 04</div>
+    <h1>1 KALIMAT<br><span class="blue">MASUK</span></h1>
+    <p>Delapan ruangan langsung kerja,<br>keluar video motion graphic.</p>
+    <div class="grid" id="grid1"></div>
+  </div>
+  <div class="scene dark" id="s2">
+    <div class="kicker" style="color:#8fb4ff">Masalah</div>
+    <h1>CLAUDE<br>SENDIRIAN</h1>
+    <p>Animasi langsung ditulis jadi kode.<br>Tanpa konsep, tanpa naskah.</p>
+    <h1 style="margin-top:32px"><span class="red">NGGAK PERNAH JADI</span></h1>
+  </div>
+  <div class="scene" id="s3">
+    <div class="kicker">Solusi &middot; 8 Kru</div>
+    <h1><span class="blue">8 KRU</span><br>KERJA</h1>
+    <div class="grid" id="grid3"></div>
+    <p>Tiap tahap nunggu kamu setuju dulu.</p>
+  </div>
+  <div class="scene" id="s4">
+    <div class="num">STUDIO &middot; SELESAI</div>
+    <h1>SEKALI<br><span class="blue">INSTALL</span></h1>
+    <div class="cta">JADI VIDEO &rarr;</div>
+    <p>1 kalimat masuk, video keluar.</p>
+  </div>
+<script>
+  const names = ["01 Raka","02 Sasa","03 Dimas","04 Nala","05 Ojan","06 Tari","07 Gun","08 Rini"];
+  const roles = ["Kepala Studio","Produser","Sutradara","Naskah","Suara","Animator","Render","Editor"];
+  function fill(id){
+    const el = document.getElementById(id);
+    el.innerHTML = names.map((n,i)=>`<div class="tile">${n}<span>${roles[i]}</span></div>`).join("");
+  }
+  fill("grid1"); fill("grid3");
+  const params = new URLSearchParams(location.search);
+  function sceneAt(t){
+    if (t < 3) return "s1";
+    if (t < 7) return "s2";
+    if (t < 11) return "s3";
+    return "s4";
+  }
+  function draw(t){
+    ["s1","s2","s3","s4"].forEach(id=>{
+      document.getElementById(id).style.opacity = (sceneAt(t)===id) ? "1" : "0";
+    });
+    // animasi masuk sederhana, fungsi dari t di dalam scene
+    const el = document.getElementById(sceneAt(t));
+    const start = {s1:0, s2:3, s3:7, s4:11}[sceneAt(t)];
+    const p = Math.min(1, Math.max(0, (t-start)/0.5));
+    el.style.transform = `translateY(${(1-p)*24}px)`;
+    el.style.opacity = "1"; // jangan fade ke 0 — frame t=awal scene harus sudah terlihat
+  }
+  if (params.has("t")) {
+    draw(parseFloat(params.get("t")||"0"));
+  } else {
+    // preview di browser: jalan pakai jam asli
+    const t0 = performance.now();
+    (function loop(){ draw((performance.now()-t0)/1000 % 15); requestAnimationFrame(loop); })();
+  }
+</script>
+</body>
+</html>
