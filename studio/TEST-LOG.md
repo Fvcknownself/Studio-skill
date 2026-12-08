@@ -22,7 +22,7 @@ Urutan diubah ke jalan tengah: hook/konsep dulu (sutradara, mode konsep) → nas
 ## Update Mas Ojan — 6 Des 2026 ~18:34 WIB (permintaan kamu)
 - Mas Ojan sekarang tanya dulu suara siapa (kasih 3 saran: Arsal, Finn, Putra/Vidi/Maya), tunggu user pilih, baru generate. Sebelumnya langsung generate tanpa tanya.
 - Kalau tidak ada ElevenLabs: coba buat sendiri dulu (konektor ElevenLabs Muse / TTS sistem), catat jujur di brief kalau itu VO fallback; kalau tidak bisa, berhenti dan tanya user: kasih API key, rekam/upload VO sendiri, atau lanjut tanpa VO. Jangan pernah klaim VO fallback itu ElevenLabs.
-- Catatan kuota: VO ORICO 5 Des 2026 menyisakan 17 kredit dari 10.000 — voice.mjs sekarang memperingatkan soal error kuota dan melarang ulang model yang sama.
+- Catatan kuota: kalau API mengembalikan error kuota, voice.mjs memperingatkan dan melarang ulang model yang sama — langsung ke fallback.
 - File diubah: sound-engineer.md, SKILL.md tahap 6, voice.mjs, README.md.
 
 ## Update Kak Tari — 6 Des 2026 ~18:38 WIB (permintaan kamu, lalu DIBATALKAN ~18:41 WIB)
@@ -37,6 +37,18 @@ Urutan diubah ke jalan tengah: hook/konsep dulu (sutradara, mode konsep) → nas
 ## Bank style — 7 Des 2026 ~10:41 WIB (keputusan kamu)
 - Bank dibuat di `studio-skill/styles/` (1 paket dengan skill, bukan terpisah). Isi awal direncanakan 4 gaya, lalu kamu membuang 3: Tenang Editorial, Cepat Pop, Sinematik Kamera (folder preview-nya dipindah ke Trash, bisa dipulihkan 30 hari sampai 6 Jan 2027).
 - Bank sekarang hanya 1 gaya: `styles/lemo-hd2d/` — STYLE.md (aturan lengkap dari Lemo hd-2d), preview-15detik.mp4 (film Lemo 15 detik), still-terbaik.jpg, TREATMENT.md. Mbak Sasa tidak lagi menanyakan style; style-guide.md lama (Bento Editorial) diganti jadi pengarah ke bank.
+
+## Update bank — 7–8 Des 2026
+- Bank bertambah jadi 7 gaya: Claymotion (v3 Three.js 3D clay, kanon), 3D Isometrik, Swiss Motion, 16-bit Pixel RPG (strict Lemo), Cartoon (preview bank HTML 2D, film penuh strict Lemo), Pixel Engineering (Lemo `core/render` 3D pixel — preview v1 flat 2D dibuang, v2 3D kanon).
+- `style-guide.md` ditulis ulang jadi tabel 7 gaya + aturan pemutus mesin (Lemo vs HTML Studio). `styles/README.md` dibetulkan (baris Pixel Engineering: Lemo 3D ~9 menit, bukan HTML 2D ~30 detik; penomoran Cara pakai diperbaiki).
+
+## Publikasi marketplace — 8 Des 2026 ~12:00 WIB
+- Repo publik `Fvcknownself/Studio-skill` (plugin marketplace Claude Code): install `/plugin marketplace add Fvcknownself/Studio-skill` lalu `/plugin install studio@studio-marketplace`. Commit pertama `ffbb8789` (41 file teks). Preview video tiap gaya (MP4 ~25 MB) tidak ikut — konektor GitHub hanya bisa kirim file teks, perlu upload manual lewat GitHub web.
+- Nama user + path lokal VM dibersihkan dari semua file repo (generalisasi untuk dibagikan).
+
+## Audit kerapian + perbaikan — 8 Des 2026 ~12:05 WIB (v1.0.1)
+- Temuan audit: style-guide kadaluarsa (bilang 2 gaya), Pixel Engineering salah mesin di README bank, Claymotion STYLE.md §8 masih bilang bukan clay 3D, produser kontradiksi (tawarkan style vs jangan tanya style), render-guide contoh opacity menabrak aturannya sendiri, sutradara tidak disuruh baca STYLE.md, path `scripts/`/`references/` tidak terdefinisi, sound-engineer berisi detail pribadi (voice ID, sisa kuota, tanggal VO), text-models tidak menyebut 3 gaya, CREW.md snapshot 6 Des.
+- Perbaikan: SKILL.md tambah bagian Path (SKILL_DIR/STYLES_DIR, orchestrator wajib kirim path absolut di tiap delegasi) + bagian Mesin (aturan pemutus Lemo vs HTML); animator/operator-render bercabang per mesin; sutradara mode storyboard wajib baca STYLE.md gaya terpilih; produser diperjelas (style ditawarkan di langkah 1, tidak ditanya ulang di langkah 2); render-guide dibatasi ke HTML + contoh opacity diperbaiki (opacity selalu 1); sound-engineer digeneralisasi (tanpa voice ID/kuota/tanggal); text-models menyebut 7 gaya eksplisit; CREW.md dibuat ulang dari 8 file kru terkini; versi naik ke 1.0.1.
 
 ## Yang belum diuji
 - VO ElevenLabs (`voice.mjs`) — butuh `ELEVENLABS_API_KEY` + voice ID, belum dijalankan di tes ini.

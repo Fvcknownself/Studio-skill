@@ -8,11 +8,11 @@
  * --text-file berisi teks VO bersih (tanpa timestamp). Kalau tidak ada,
  * buat dulu dari script.md: hapus baris [0:00-0:05] dst, gabung kalimatnya.
  * Voice ID wajib dari pilihan user (lihat agent sound-engineer.md).
- * Saran yang dikenal: Arsal - Fast & Friendly (dipakai VO ORICO),
- * Finn - Expressive & Ads Indonesian (voice_id zmTMXWr9TzPTCLvo0Uqr).
+ * Saran yang dikenal: Arsal - Fast & Friendly, Finn - Expressive & Ads
+ * Indonesian. Voice ID diambil dari akun ElevenLabs user — jangan ditebak.
  * Kalau ELEVENLABS_API_KEY belum ada, script berhenti dan bilang begitu —
  * jangan pakai suara asal. Itu tanda sound-engineer harus ke fallback:
- * coba buat VO sendiri dulu (konektor ElevenLabs Muse / TTS sistem),
+ * coba buat VO sendiri dulu (konektor ElevenLabs / TTS sistem),
  * kalau tidak bisa, tanyakan ke user: kasih API key, upload/rekam VO
  * sendiri, atau lanjut dulu tanpa VO.
  */
@@ -34,7 +34,7 @@ function parseArgs() {
 async function main() {
   const a = parseArgs();
   const key = process.env.ELEVENLABS_API_KEY;
-  if (!key) throw new Error("ELEVENLABS_API_KEY belum di-set. Fallback sound-engineer: coba buat VO sendiri dulu (konektor ElevenLabs Muse / TTS sistem), kalau tidak bisa tanyakan ke user — kasih API key, upload/rekam VO sendiri, atau lanjut dulu tanpa VO. Set key: export ELEVENLABS_API_KEY=sk_...");
+  if (!key) throw new Error("ELEVENLABS_API_KEY belum di-set. Fallback sound-engineer: coba buat VO sendiri dulu (konektor ElevenLabs / TTS sistem), kalau tidak bisa tanyakan ke user — kasih API key, upload/rekam VO sendiri, atau lanjut dulu tanpa VO. Set key: export ELEVENLABS_API_KEY=sk_...");
   if (!a["text-file"]) throw new Error("Wajib: --text-file project/script.txt");
   const out = a.out || "project/voice.mp3";
   const voiceId = a["voice-id"] || process.env.ELEVENLABS_VOICE_ID || "";

@@ -24,6 +24,25 @@ project/
   review.md       # tahap 9
 ```
 
+## Path — baca dulu, ini mengikat semua kru
+
+Dua folder ini lokasinya beda-beda di tiap instalasi, jadi jangan ditebak:
+
+- **SKILL_DIR** = folder skill ini (`.../skills/studio/`). Isinya: `SKILL.md`, `scripts/render.mjs`, `scripts/voice.mjs`, `references/`.
+- **STYLES_DIR** = folder bank style (`.../styles/`). Isinya: `README.md` + satu folder per gaya, tiap gaya punya `STYLE.md`.
+- **`project/`** = folder kerja video, dibuat di direktori kerja user saat ini (bukan di dalam skill).
+
+**Aturan path (wajib):** di semua file kru, path `scripts/...` dan `references/...` berarti di dalam SKILL_DIR, dan path `styles/...` berarti di dalam STYLES_DIR. Saat mendelegasikan ke subagent, kamu (orchestrator) WAJIB menuliskan path absolut SKILL_DIR dan STYLES_DIR di pesan delegasi — misal: "SKILL_DIR=/home/user/.claude/skills/studio, STYLES_DIR=/home/user/studio-skill/styles". Subagent memakai path itu apa adanya, jangan menebak lokasi lain.
+
+## Mesin — ditentukan gaya, bukan ditebak
+
+Baca `references/style-guide.md` sebelum tahap 3 — di situ ada tabel mesin per gaya + aturan pemutusnya:
+
+- Gaya bermesin **Lemo `core/render`** (2.5D Pixel Art, Claymotion 3D, 3D Isometrik, 16-bit Pixel RPG, Pixel Engineering): animator TIDAK membuat `scene.html`. Dia membuat proyek Lemo (`main.js` + `index.html`, kontrak `window.READY` / `window.render(t)` / `window.DUR`), dan operator-render me-render lewat `core/render`, bukan `render.mjs`. Ikuti bagian Engine di `STYLE.md` gaya itu.
+- Gaya bermesin **HTML Studio** (Swiss Motion, Cartoon preview bank): animator membuat `project/scene.html` mandiri mengikuti `references/render-guide.md`, dan operator-render me-render lewat `scripts/render.mjs`.
+
+Kalau gaya di brief tidak ada di tabel itu, berhenti dan tanyakan ke user — jangan menebak mesinnya.
+
 ## Alur — jangan dilompati, jangan diparalelkan
 
 ### 1. Terima pesanan — kepala-studio
@@ -70,15 +89,18 @@ Verifikasi: file ada, durasi masuk akal, bisa diputar (`ffprobe`).
 **STOP. Putarkan / sebutkan durasi VO + suara yang dipakai ke user, tunggu user setuju.**
 
 ### 7. Animasi — animator
-Panggil subagent `animator`. Kirim `project/brief.md` + `project/storyboard.md` + `project/script.md`.
-Output: `project/scene.html` — 1 file HTML mandiri (baca `references/render-guide.md` dulu, wajib). Style video sudah ditanyakan Mbak Sasa di tahap 2 dan tercatat di brief — animator tidak menanyakan style lagi, dia membaca style dari brief + style-guide.
-Animator harus render contact sheet: 8 frame (awal, 1/4, 1/2, 3/4, akhir + 3 momen kunci) pakai `scripts/render.mjs --frames-only`.
+Panggil subagent `animator`. Kirim `project/brief.md` + `project/storyboard.md` + `project/script.md` + path absolut SKILL_DIR dan STYLES_DIR.
+Output — tergantung mesin gaya yang dipilih (lihat "Mesin" di atas):
+- HTML Studio: `project/scene.html` — 1 file HTML mandiri (baca `references/render-guide.md` dulu, wajib).
+- Lemo `core/render`: proyek Lemo (`main.js` + `index.html`) mengikuti bagian Engine di `STYLE.md` gaya itu — bukan `scene.html`.
+Style video sudah ditanyakan Mbak Sasa di tahap 2 dan tercatat di brief — animator tidak menanyakan style lagi, dia membaca style dari brief + style-guide.
+Animator harus render contact sheet: 8 frame (awal, 1/4, 1/2, 3/4, akhir + 3 momen kunci) pakai `scripts/render.mjs --frames-only` (HTML) atau still Lemo (Lemo).
 
 **STOP. Tunjukkan contact sheet ke user, tunggu user setuju. Jangan render full sebelum ini disetujui.**
 
 ### 8. Render — operator-render
-Panggil subagent `operator-render`. Kirim `project/scene.html` + `project/voice.mp3` + `project/brief.md`.
-Output: `project/out.mp4` — jalankan `scripts/render.mjs`.
+Panggil subagent `operator-render`. Kirim `project/scene.html` (HTML) atau proyek Lemo (Lemo) + `project/voice.mp3` + `project/brief.md` + path absolut SKILL_DIR.
+Output: `project/out.mp4` — jalankan `scripts/render.mjs` (HTML) atau `core/render` (Lemo), sesuai mesin gaya yang dipilih.
 Verifikasi: `ffprobe` durasi sesuai brief, video + audio ada, ukuran masuk akal, tonton 3 frame (awal/tengah/akhir) sebelum diserahkan.
 
 **STOP. Serahkan `project/out.mp4` ke user, tunggu user bilang oke atau minta revisi.**
@@ -96,6 +118,8 @@ Setelah revisi selesai, ulangi tahap 8 (render ulang), lalu serahkan lagi.
 - Jangan lanjut ke tahap berikutnya kalau tahap sebelumnya belum disetujui.
 - Jangan kirim "lanjutkan dari tadi" ke subagent. Selalu kirim file yang dia butuhkan + tugas yang spesifik, termasuk mode yang dipakai (untuk sutradara: mode konsep atau mode storyboard).
 - 1 kru = 1 output = 1 file per panggilan. Animator dilarang ubah naskah. Render dilarang ubah animasi. Sutradara mode storyboard dilarang ubah kata naskah. Penulis naskah dilarang ubah storyboard.
+- Path `scripts/...` dan `references/...` selalu berarti di dalam SKILL_DIR; `styles/...` selalu berarti di dalam STYLES_DIR. Jangan menebak lokasi lain — pakai path absolut yang dikirim orchestrator di pesan delegasi.
+- Mesin render ditentukan gaya di brief (lihat "Mesin" di atas). Jangan pakai `render.mjs` untuk gaya Lemo, jangan pakai `core/render` untuk gaya HTML.
 - Kalau satu tahap gagal, berhenti dan laporkan ke user apa yang gagal + file apa yang sudah jadi. Jangan diam-diam lanjut.
 - Semua teks di layar dan VO: Bahasa Indonesia, kecuali user minta bahasa lain di brief.
 - Baca `references/style-guide.md` sebelum tahap 3, dan `references/render-guide.md` sebelum tahap 7.

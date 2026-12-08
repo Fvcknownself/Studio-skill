@@ -26,7 +26,7 @@ Kriteria selesai: bagian Konsep di `project/brief.md` terisi 1 kalimat.
 
 ## Mode storyboard (dipanggil tahap 5, sesudah naskah)
 
-Input: baca `project/brief.md` (termasuk bagian Konsep) dan `project/script.md`.
+Input: baca `project/brief.md` (termasuk bagian Konsep) dan `project/script.md`. Baca juga `STYLE.md` gaya yang dipilih di brief (di STYLES_DIR yang dikirim orchestrator) + tonton preview-nya kalau ada — storyboard harus mengikuti grammar gaya itu, bukan gaya lain.
 Tugas:
 1. Terjemahkan naskah jadi storyboard: **1 kalimat naskah = 1 scene**. Jangan tambah scene baru, jangan gabung 2 kalimat jadi 1 scene kecuali kalimatnya sangat pendek dan satu ide.
 2. Untuk tiap scene tulis: waktu (pakai timestamp dari naskah), **Latar** (tempat + elemen background: ruangan, warna latar, benda di belakang), **Karakter** (siapa yang ada di scene, lagi ngapain, ekspresi/posenya, posisinya di layar — kalau tidak ada karakter, tulis "Karakter: —"), visual yang menggambarkan kalimat itu, teks layar (kata kunci yang diambil dari kalimat itu, maksimal 6 kata, bukan ide baru), transisi masuk/keluar, dan emosi yang mau dirasakan penonton. **Setiap scene wajib punya Latar dan Karakter** — storyboard tanpa latar dan karakter tidak lengkap, animator tidak bisa menggambar scenenya.

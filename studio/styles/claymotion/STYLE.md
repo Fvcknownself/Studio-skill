@@ -2,7 +2,7 @@
 
 > Figur tanah liat lembut yang dibentuk tangan, permukaan matte dengan bekas jempol, set handmade dari meja kayu dan dinding kertas, cahaya studio hangat, gerak patah-patah stop-motion: dunia mainan yang kelihatan disentuh, bukan di-render.
 > Inspirasi: claymation / stop-motion tanah liat ala Wallace & Gromit dan Aardman. Gaya ini dan demonya tidak ada hubungan dengan Aardman/Wallace & Gromit; jangan pakai karakter, nama, atau properti mereka.
-> Ditambahkan 7 Des 2026 atas permintaan kamu — gaya ke-2 di bank, setelah 2.5D Pixel Art (lemo-hd2d). Bank sekarang berisi 2 gaya.
+> Ditambahkan 7 Des 2026 — gaya ke-2 di bank, setelah 2.5D Pixel Art (lemo-hd2d). Bank sekarang berisi 7 gaya.
 
 ## 1. Essence, dan apa yang bukan
 
@@ -10,7 +10,7 @@
 
 Kontras kuncinya: bentuknya **lembut dan bulat**, geraknya **kasar dan patah-patah** — pose melompat tiap ~0,2–0,3 detik seperti foto stop-motion, bukan meluncur halus. Cahaya tetap hangat dan stabil, seperti lampu studio di atas meja kerja.
 
-Bukan clay 3D beneran (tidak ada sculpting / material clay di mesin 3D), bukan kartun vector yang licin (tidak ada garis outline hitam tebal atau warna flat sempurna), bukan stop-motion foto beneran (tidak ada kamera fisik atau clay asli — ini aproksimasi di HTML, lihat §8).
+Bukan kartun vector yang licin (tidak ada garis outline hitam tebal atau warna flat sempurna), bukan stop-motion foto beneran (tidak ada kamera fisik atau clay asli — ini clay 3D yang di-render, lihat §8).
 
 ## 2. Warna
 
@@ -79,13 +79,13 @@ Bukan clay 3D beneran (tidak ada sculpting / material clay di mesin 3D), bukan k
 
 ## 8. Engine — PENTING
 
-Gaya ini **dijalankan di mesin HTML Studio** (`scene.html` + `render.mjs`, headless Chrome + ffmpeg) — **bukan** clay 3D beneran.
+Gaya ini **dijalankan di mesin Three.js 3D clay** (Lemo `core/render`) — figur tanah liat 3D beneran: mesh clay dengan material matte + noise bekas jempol, set clay penuh, cahaya studio hangat, kamera ease in/out.
 
-- File: `styles/claymotion/scene.html` (15 detik, 4 scene, 720x1280, deterministik `?t=`).
-- Render: `node studio/skills/studio/scripts/render.mjs` dengan `CHROME_PATH=<path-ke-chrome-headless-shell>`.
-- Biaya render: cepat, seperti render HTML Studio lainnya (~2 menit untuk 15 detik di VM ini).
-- **Batasan jujur:** ini aproksimasi clay di canvas 2D — bentuk bulat + gradient matte + bintik bekas jempol. Tidak ada clay 3D beneran: tidak ada sculpting, tidak ada deformasi tanah liat saat bergerak, tidak ada sidik jari 3D, tidak ada cahaya volumetrik. Yang terlihat "clay" adalah bentuk dan warnanya, bukan materialnya.
-- **Kalau mau clay 3D beneran nanti:** butuh mesin Lemo (`core/render`) dengan material clay — mesh yang di-deform sedikit tiap frame, material matte dengan noise sidik jari, dan cahaya studio hangat. Itu pekerjaan terpisah, jangan dibangun sekarang.
+- Versi kanon: karakter v3 (kepala panjang, hidung besar, tangan mitten tanpa jari kapsul — meniru bentuk tangan clay ala Aardman) + set clay penuh (dinding, lantai, pintu, lampu, properti semua clay).
+- Render: Lemo `core/render` (`video.mjs`/`still.mjs`, kontrak `window.READY` / `window.render(t)` / `window.DUR`), dengan `LEMO_ANGLE=swiftshader` dan `PLAYWRIGHT_CHROME=<path-ke-chrome-headless-shell>`.
+- Biaya render: scene 1, 3 detik, ~85 detik di VM ini.
+- **Batasan jujur:** gerak stepped (pose melompat tiap ~0,25 detik), detail wajah minimal, tanpa suara.
+- **Versi lama (arsip, bukan kanon):** aproksimasi clay di canvas 2D (`scene.html` + `render.mjs`) — bentuk bulat + gradient matte + bintik bekas jempol. Jangan pakai versi ini untuk video baru; hanya sebagai pembanding.
 
 ## Preview yang sudah dites
 

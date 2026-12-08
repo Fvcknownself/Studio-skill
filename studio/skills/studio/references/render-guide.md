@@ -1,5 +1,7 @@
 # Render Guide — scene.html harus deterministik
 
+> Panduan ini HANYA untuk gaya bermesin HTML Studio (Swiss Motion, Cartoon preview bank). Untuk gaya bermesin Lemo `core/render`, jangan pakai panduan ini — ikuti bagian Engine di `STYLE.md` gaya itu. Path `scripts/...` di bawah berarti di dalam SKILL_DIR yang dikirim orchestrator.
+
 ## Aturan 1: waktu dari `?t=`, bukan dari jam asli
 
 `scene.html` membaca detik dari query:
@@ -31,7 +33,7 @@ Alasannya: render mengambil screenshot per frame (`t = 0, 1/30, 2/30, ...`). Kal
 Jalankan contact sheet dulu (8 frame):
 
 ```
-node scripts/render.mjs --frames-only --scene project/scene.html --out project/contact-sheet --duration 15
+node $SKILL_DIR/scripts/render.mjs --frames-only --scene project/scene.html --out project/contact-sheet --duration 15
 ```
 
 Perbaiki kalau: teks terpotong, elemen keluar canvas, frame hitam/kosong, atau frame di `t=0` dan `t=akhir` tidak masuk akal.
@@ -41,18 +43,19 @@ Perhatian: jangan fade opacity ke 0 di awal scene. Frame di `t` = awal scene har
 Baru setelah contact sheet disetujui user, render full:
 
 ```
-node scripts/render.mjs --scene project/scene.html --audio project/voice.mp3 --out project/out.mp4 --fps 30 --duration 15 --width 720 --height 1280
+node $SKILL_DIR/scripts/render.mjs --scene project/scene.html --audio project/voice.mp3 --out project/out.mp4 --fps 30 --duration 15 --width 720 --height 1280
 ```
 
 ## Contoh pola animasi (fungsi dari t)
 
 ```js
 function draw(t) {
-  // t dalam detik. Contoh: teks masuk 0-0.5 dtk, diam, lalu keluar 2.5-3 dtk.
+  // t dalam detik. Contoh: teks masuk 0-0.5 dtk (geser naik), diam, lalu keluar 2.5-3 dtk (geser turun).
+  // Opacity SELALU 1 — jangan pernah dianimasikan ke 0 (lihat Aturan 4).
   const masuk = Math.min(1, Math.max(0, t / 0.5));       // 0 -> 1
   const keluar = Math.min(1, Math.max(0, (t - 2.5) / 0.5));
-  const opacity = masuk * (1 - keluar);
-  const y = 100 - masuk * 20;
+  const opacity = 1;
+  const y = 100 - masuk * 20 + keluar * 20;
   // ... gambar dengan opacity & y ini
 }
 ```
