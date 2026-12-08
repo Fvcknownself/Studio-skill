@@ -1,4 +1,4 @@
-# Studio — Skill Claude Code, 8 Kru
+# Studio-Oy — Skill Claude Code, 8 Kru
 
 1 kalimat masuk, 8 kru kerja berurutan, tiap tahap nunggu kamu setuju, keluar video motion graphic (MP4).
 
