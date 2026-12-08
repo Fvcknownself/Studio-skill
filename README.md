@@ -1,6 +1,6 @@
-# Studio — Skill Claude Code, 8 Kru
+# Studio-Oy — Skill Claude Code, 8 Kru
 
-1 kalimat masuk, 8 kru kerja berurutan, tiap tahap nunggu kamu setuju, keluar video motion graphic (MP4).
+1 kalimat masuk, 8 kru kerja berurutan, kamu cuma ditanya 2 kali, keluar video motion graphic (MP4).
 
 Bukan 8 AI yang beda — 1 Claude yang dibagi jadi 8 peran lewat subagent: Pak Raka (Kepala Studio), Mbak Sasa (Produser), Bang Dimas (Sutradara), Kak Nala (Penulis Naskah), Mas Ojan (Sound Engineer), Kak Tari (Animator), Pak Gun (Operator Render), Rini (Editor).
 
@@ -23,24 +23,24 @@ Restart Claude Code. Ketik `/studio` atau minta: "buatkan video motion graphic t
 - Chrome headless — salah satu:
   - `npm i playwright && npx playwright install chromium`, atau
   - Chrome headless shell, lalu set `CHROME_PATH=<path-ke-chrome-headless-shell>`
-- Untuk voice-over (opsional): `ELEVENLABS_API_KEY` — kalau tidak ada, Mas Ojan tanya dulu sebelum generate, dan bisa fallback ke TTS lain atau lanjut tanpa VO.
+- Untuk voice-over (opsional): `ELEVENLABS_API_KEY` — kalau tidak ada, Mas Ojan coba TTS lain dulu, kalau tidak ada juga lanjut tanpa VO dan dicatat di brief.
 
 ## Cara pakai
 
 ```
 Kamu: Buatkan video 15 detik tentang studio 8 kru
 Claude (Pak Raka): terima pesanan, catat brief
-Claude (Mbak Sasa): nanya — tentang apa? style apa? durasi? -> KAMU JAWAB
-Claude (Bang Dimas, mode konsep): 1 kalimat konsep hook -> KAMU SETUJU
-Claude (Kak Nala): naskah dari konsep itu -> KAMU SETUJU
-Claude (Bang Dimas, mode storyboard): storyboard dari naskah, 1 kalimat = 1 scene -> KAMU SETUJU
-Claude (Mas Ojan): tanya suara siapa (kasih 3 saran) -> KAMU PILIH -> VO -> KAMU SETUJU
-Claude (Kak Tari): scene.html + contact sheet 8 frame -> KAMU SETUJU
-Claude (Pak Gun): render -> project/out.mp4
+Claude (Mbak Sasa): nanya SEKALIGUS — style apa? fokus naskah? rasio/platform? deliverable? -> KAMU JAWAB
+Claude (Bang Dimas, mode konsep): 1 kalimat konsep hook
+Claude (Kak Nala): naskah dari konsep itu
+Claude (Bang Dimas, mode storyboard): storyboard dari naskah, 1 kalimat = 1 scene
+Claude (Mas Ojan): tanya suara siapa (kasih 3 saran) -> KAMU PILIH -> VO
+Claude (Kak Tari): scene.html + contact sheet 8 frame
+Claude (Pak Gun): render -> project/out.mp4 (atau file projek kalau itu deliverable-mu)
 Kamu: revisi? -> Rini teruskan ke kru yang bersangkutan saja
 ```
 
-Jangan loncat tahap. Approval gate itu yang mencegah rework besar di akhir.
+Hanya 2 ronde tanya dalam satu video: ronde 1 = style + fokus naskah + rasio/platform + deliverable (export / preview / file projek); ronde 2 = suara siapa. Konsep, naskah, storyboard, contact sheet, dan VO tidak perlu disetujui dulu — dikerjakan terus sampai deliverable selesai. Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi default 15 detik.
 
 ## Bank style (7 gaya, 1 gaya per video)
 
@@ -51,7 +51,7 @@ Jangan loncat tahap. Approval gate itu yang mencegah rework besar di akhir.
 | 3D Isometrik | `studio/styles/isometric-3d/` | Three.js ortografik |
 | Swiss Motion | `studio/styles/swiss-motion/` | HTML/JS 2D, grid Swiss |
 | 16-bit Pixel RPG | `studio/styles/pixel-16bit/` | Lemo pixel-rpg |
-| Cartoon | `studio/styles/cartoon/` | Lemo midcentury-toon |
+| Cartoon | `studio/styles/cartoon/` | HTML/JS 2D (preview bank); film penuh Lemo midcentury-toon |
 | Pixel Engineering | `studio/styles/pixel-engineering/` | Lemo `core/render` 3D pixel |
 
 Nambah gaya baru = tambah 1 folder di `studio/styles/` + 1 baris di `studio/styles/README.md`. Tidak perlu ubah file kru/skill.
@@ -63,7 +63,7 @@ Nambah gaya baru = tambah 1 folder di `studio/styles/` + 1 baris di `studio/styl
 studio/
   .claude-plugin/plugin.json
   skills/studio/
-    SKILL.md                      # orchestrator: 9 tahap + approval gate
+    SKILL.md                      # orchestrator: 9 tahap, 2 ronde tanya
     scripts/render.mjs            # scene.html -> MP4 (headless Chrome + ffmpeg)
     scripts/voice.mjs             # naskah -> VO mp3 (ElevenLabs)
     scripts/js-engine/            # mesin JS + kamera ease in/out

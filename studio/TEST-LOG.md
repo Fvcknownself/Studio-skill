@@ -53,13 +53,17 @@ Urutan diubah ke jalan tengah: hook/konsep dulu (sutradara, mode konsep) → nas
 - `styles/pixel-engineering/STYLE.md` diganti dengan file Style Prompt baru (format prompt: Essence, Materials, Colour logic, Type, Motion, Camera, Sound, Native moves, Pitfalls, Engine, Variation space). File STYLE lama yang rapi diarsipkan lokal sebagai `STYLE-v2-tidy.md` (tidak ikut repo).
 - `DEMO.md` baru dibuat di folder gaya itu supaya referensi di STYLE baru tidak menggantung: observasi reel terverifikasi (transisi + efek per scene + audio belum terverifikasi), preview demo studio + film penuh motor listrik 15 detik, dan engine reference (Lemo `core/render`, perintah + biaya render).
 
-## Yang belum diuji
-- VO ElevenLabs (`voice.mjs`) — butuh `ELEVENLABS_API_KEY` + voice ID, belum dijalankan di tes ini.
-- Alur penuh lewat Claude Code (8 subagent, 2 ronde tanya) — skill-nya sudah ditulis, tapi belum dijalankan di Claude Code (kamu pakai Muse, bukan Claude Code).
-- Render 60 detik — demo ini 15 detik; 60 detik akan 4x lebih lama (~10 menit di VM ini, ~0,4 detik/frame).
-
 ## Kurangi AskUserQuestion — 8 Des 2026 ~19:52 WIB (v1.0.3)
 - AskUserQuestion sekarang HANYA untuk 5 hal, dalam 2 ronde: ronde 1 (tahap 2) = style + fokus naskah + rasio/platform + deliverable (export / preview / file projek); ronde 2 (tahap 6) = suara siapa. Semua gate persetujuan lain dihapus: konsep, naskah, storyboard, contact sheet, VO, dan video jadi tidak perlu disetujui dulu — kerjakan terus sampai deliverable selesai, revisi hanya kalau user minta (tahap 9).
 - Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi default 15 detik (bukan pertanyaan sendiri).
 - Kalau ElevenLabs tidak tersedia, lanjut tanpa VO dan catat di brief — tidak tanya user lagi.
 - File diubah: SKILL.md (bagian "Tanya user" + semua tahap + Aturan keras), produser.md (tepat 4 pertanyaan), animator.md (deliverable preview), operator-render.md (bercabang per deliverable), kepala-studio.md (template brief: fokus naskah, rasio/platform, deliverable), sound-engineer.md (fallback tanpa VO), CREW.md dibuat ulang.
+
+## Yang belum diuji
+- VO ElevenLabs (`voice.mjs`) — butuh `ELEVENLABS_API_KEY` + voice ID, belum dijalankan di tes ini.
+- Alur penuh lewat Claude Code (8 subagent, 2 ronde tanya) — skill-nya sudah ditulis, tapi belum dijalankan di Claude Code (kamu pakai Muse, bukan Claude Code).
+- Render 60 detik — demo ini 15 detik; 60 detik akan 4x lebih lama (~10 menit di VM ini, ~0,4 detik/frame).
+
+## Audit repo + perbaikan — 9 Des 2026 ~00:43 WIB (v1.0.4)
+- Audit ulang dari clone repo menemukan: (1) push v1.0.3 menimpa edit README lewat web (judul "Studio-Oy" balik jadi "Studio") karena verifikasi head hanya cek SKILL.md — pelajaran: cek SEMUA file yang berubah di head sebelum push; (2) README + deskripsi plugin.json masih alur lama (approval tiap tahap); (3) DEMO-2.md duplikat DEMO.md, tidak direferensikan file manapun, berisi path lokal asli; (4) file stray `studio/components` (1 byte, kosong) sisa upload/hapus lewat web; (5) preview MP4 + scene.html tiap gaya tidak ada di repo (biner, by design) padahal alur menyuruh Bang Dimas nonton preview — perlu upload manual via GitHub web.
+- Perbaikan: judul README dikembalikan ke "Studio-Oy"; README ditulis ulang ke alur baru (2 ronde tanya, tanpa gate persetujuan); deskripsi plugin.json tanpa "approval tiap tahap"; baris Cartoon di tabel README disamakan dengan style-guide (HTML preview bank; film penuh Lemo midcentury-toon); skrip demo contoh diperbarui ("kamu cuma ditanya dua kali"); DEMO-2.md + file `studio/components` dihapus lewat GitHub web (push snapshot tidak bisa hapus file); versi naik ke 1.0.4.
