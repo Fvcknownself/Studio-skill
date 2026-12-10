@@ -41,9 +41,7 @@ ortografik / denah 3D).
   dengan biru Studio `#1f53b8`, tapi lebih jenuh sebagai satu-satunya sinyal.
   Jangan tambah warna sinyal kedua. Overprint diizinkan: tinta hitam di atas
   warna sinyal, teks putih di atas warna sinyal.
-- Hero Pak Raka: namanya / nomornya yang membawa sinyal, dan figur
-  biru sinyalnya — di gaya ini orang adalah angka dan label, TAPI
-  tetap berupa figur (lihat §3a di bawah, koreksi kamu 7 Des 2026).
+- Hero Pak Raka: figur biru sinyalnya yang membawa sinyal — di gaya ini orang tetap berupa figur yang terbaca, bukan cuma angka dan label (lihat §3a di bawah, koreksi kamu 7 Des 2026).
 
 ## 3a. Karakter — figur flat geometris di dalam sel grid
 
@@ -55,16 +53,52 @@ kecil — tanpa bayangan, tanpa gradien, tanpa tekstur, tanpa wajah detail
 (hanya 2 titik mata; Raka berkacamata 2 lingkaran).
 - Tiap kru ada figur-nya di dalam sel grid 01-08 (bukan cuma nomor +
   nama): figur di kanan sel, nomor + nama di kiri sel.
+- **Figur harus terbaca sebagai orang yang sedang bekerja, bukan
+  pictogram kecil.** Figur sel minimal ~1/3 tinggi sel; di ukuran tayang
+  (HP) pose + alat kerjanya harus terbaca. Kalau orangnya tidak terbaca
+  sebagai orang, figurnya terlalu kecil — perbesar, jangan tambah detail
+  wajah.
+- Tiap kru dikenali dari **alat + pose kerjanya**, bukan cuma warna:
+  Raka berkacamata + kertas pesanan terangkat; Sasa clipboard + pulpen;
+  Dimas membingkai dengan kedua tangan (viewfinder); Nala pulpen +
+  tumpukan naskah; Ojan headphone + fader mixer; Tari stylus + frame
+  animasi; Gun monitor + bar render; Rini strip timeline + layar.
+  Pose harus menunjukkan apa yang sedang dikerjakan orang itu.
 - Warna beda per kru (pengecualian dari aturan 1 warna sinyal — hanya
   untuk membedakan orang): Raka biru sinyal `#1F3FFF` (paling menonjol),
   Sasa terakota, Dimas sage, Nala mustard, Ojan ungu, Tari pink,
   Gun teal gelap, Rini coklat.
-- Pak Raka hero: figur besar (skala ~1.9) di kanan bawah, di depan,
-  memegang kertas pesanan putih terangkat — dia yang menerima pesanan
-  di scene 1, 8 kru di belakangnya di dalam grid.
+- Pak Raka hero: figur besar di kanan bawah, di depan, memegang kertas
+  pesanan putih terangkat — dia yang menerima pesanan di scene 1,
+  8 kru di belakangnya di dalam grid.
 - Gerakan karakter: snap dengan kurva yang sama seperti elemen lain
   (masuk snap di ketukan bersama isi selnya / bersama blok bawah),
-  pose sederhana yang terbaca (Raka mengangkat kertas, kru berdiri).
+  pose sederhana yang terbaca (Raka mengangkat kertas, kru bekerja).
+- Figur wajib ada di tiap scene. Sel tanpa figur (cuma nomor + nama)
+  tidak lengkap — kecuali kekosongannya adalah cerita (lihat §3b).
+
+## 3b. Latar belakang — ruangan yang relevan, digambar datar di grid
+
+Koreksi kamu 10 Des 2026: gaya ini tidak boleh tanpa latar belakang
+yang relevan. Kertas kosong bukan latar.
+- Tiap scene punya latar: ruangan tempat cerita terjadi, digambar datar
+  di grid (pita dinding + garis lantai + perabot), tanpa perspektif,
+  tanpa gradien, tanpa bayangan.
+- Di Studio, 8 sel grid = 8 ruangan kru: tiap sel menampilkan ruangan
+  kru itu — meja + alat kerjanya. Ruang Meeting: meja panjang + kursi;
+  Meja Produser: clipboard + telepon; Ruang Naskah: meja + tumpukan
+  naskah; Bilik Rekaman: mikrofon + mixer; Ruang Animasi: meja gambar +
+  frame; Ruang Render: monitor + bar render; Ruang Editing: timeline +
+  layar; Lobi: pintu + kursi tunggu. Latar menjelaskan apa yang
+  dikerjakan orang di sel itu.
+- Latar tetap di belakang figur (figur di depan, latar tidak menutupi
+  figur). White space tetap bagian layout — tapi kertas kosong tanpa
+  latar bukan latar belakang: area kosong yang besar harus berisi
+  setting, bukan dibiarkan.
+- Sel kosong hanya boleh kalau kekosongannya adalah cerita (misal
+  "sendirian": 7 sel kosong vs 1 menyala) — dan sel kosong itu tetap
+  menampilkan ruangannya (meja + kursi tanpa orang), supaya terbaca
+  sebagai "tidak ada orang", bukan "belum digambar".
 
 ## 3. Tipografi
 
@@ -125,8 +159,8 @@ kecil — tanpa bayangan, tanpa gradien, tanpa tekstur, tanpa wajah detail
     sengaja bukan tengah sel, supaya judul "SATU KALIMAT / MASUK" tetap
     utuh; sel 01 di sepertiga kiri, sel 02 Sasa ikut terlihat).
   - Beat C 2,0–3,0: zoom lebih dekat ke hero Raka + kertasnya (scale
-    1,90, fokus (540,950) — di atas hero supaya dia duduk di 2/3 bawah
-    frame, kaki tidak terpotong, kertas terangkat tetap di frame).
+    1,60, fokus (427,1050) — longgarkan dari 1,90 lama; angka "8"
+    digeser supaya tetap di frame bersama hero + kertas).
   - Transisi B→C adalah pan cepat (snap) melintasi frame — diizinkan
     sebagai hard pan. Bar sinyal bawah digeser masuknya dari 1,6 ke
     2,0 detik supaya muncul bersamaan dengan beat C (selama beat B area
@@ -173,6 +207,12 @@ kecil — tanpa bayangan, tanpa gradien, tanpa tekstur, tanpa wajah detail
 - Gradien, bayangan, glow, partikel, grain → dilarang di gaya ini.
 - Bounce / overshoot / spring → dilarang; hanya snap curve dan linear.
 - Dua warna sinyal → hanya satu. Warna kedua membunuh protagonis.
+- Sel tanpa figur (cuma nomor + nama) → bukan karakter. Fix: tiap sel
+  berisi figur kru-nya yang sedang bekerja.
+- Figur terlalu kecil sampai tidak terbaca sebagai orang → perbesar
+  sampai pose + alat kerjanya terbaca di ukuran tayang.
+- Latar kertas kosong tanpa setting → frame terasa kosong. Fix: tiap
+  scene punya latar ruangan yang relevan, digambar datar di grid.
 
 ## 8. Engine — PENTING
 
@@ -274,3 +314,5 @@ justru melanggar gaya ini.
   menyala vs 7 kosong, angka "1", jam 02:00), zoom terasa, tidak ada
   frame hitam/kosong. Batasan: frame t=0 hampir kosong (seperti scene 1);
   judul terpotong di beat B/C (sengaja); gerakan mengetik statis.
+
+- Render ulang 10 Des 2026 ~23:43 WIB (karakter + latar, koreksi kamu): figur sel diperbesar (~3/4 tinggi sel) + alat + pose kerja per kru (§3a), tiap sel diberi latar ruangannya (§3b), area kertas kosong diisi pita dinding + pintu + bangku + jam + strip lantai; zoom beat C dilonggarkan 1,90 → 1,60 fokus (427,1050); angka "8" digeser supaya tetap di frame. Preview lama di-backup ke `preview-scene1-v3-zoom190.mp4`. ffprobe: 720x1280, H.264, 30 fps, 90 frame, tepat 3,000000 detik, 0 frame hitam. Frame dicek visual: figur terbaca sebagai orang yang bekerja (Raka kacamata + kertas, Sasa clipboard, Dimas membingkai, Ojan headphone + fader, Tari frame + stylus, Gun monitor + bar render), latar ruangan kelihatan, hero Raka besar + kacamata terbaca + angka "8" utuh di frame akhir. Batasan jujur: sel 04 (Nala) tidak pernah terlihat di video — baru masuk t=1,06 saat kamera sudah zoom ke sel 01 (sudah begitu sejak v3); figur Rini (sel 08) hanya sekelip di tepi kanan saat pan B→C. Perbaikannya butuh keputusan desain (percepat entrance sel atau perpanjang beat A wide) — belum diputus.
