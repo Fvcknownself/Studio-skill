@@ -13,12 +13,17 @@ Lima ciri yang membuat satu frame langsung terbaca sebagai gaya ini:
 4. **Pixel di ruang 3D.** Benda berupa voxel / sprite pixel bertekstur prosedural (nearest-neighbour) di adegan 3D dengan cahaya dan bayangan nyata; kamera high 3/4.
 5. **Komponen bergerak.** Roda gigi berputar, blok terurai sepanjang satu sumbu, pegas meregang, percikan api piksel beterbangan.
 6. **Satu take, tanpa cut.** Kamera tidak pernah memotong; tiap pergantian adegan adalah gerakan zoom (masuk, keluar, atau menembus komponen), dan detail boleh turun sampai skala mikro bila mekanismenya butuh.
+7. **Detail mengikuti skala.** Dari jauh siluet dan proporsi jelas, bukan sekadar kotak dan silinder; dari dekat sambungan, ketebalan casing, material, dan titik putar kelihatan; di mikro, detail yang bekerja berupa bentuk 3D, bukan cuma tekstur.
 
 Bukan 16-bit Pixel RPG (tanpa dialog box / PARTY / system window, tanpa framebuffer terindeks: pixel di sini adalah sprite dan tekstur di ruang 3D, bukan LUT palet). Bukan 2.5D Pixel Art / hd-2d (mesin dan kamera 3D-nya sama, tapi grammar-nya engineering: HUD + plakat hazard + banner klaim + cross-section / exploded / x-ray, bukan chapter card serif + dialogue box + PARTY). Bukan blueprint (garis biru teknik tanpa warna dan HUD). Bukan video produk nyata (semua digambar). Bukan infografik statis (komponen harus bergerak).
 
 ## 2. Materials & rendering
 
 - **Dunia 3D.** Diorama dengan benda utama sebagai blok / voxel bertekstur pixel prosedural lewat canvas, sampling nearest-neighbour. Karakter (jika ada) sprite atau figur pixel 3D di dalam diorama, tidak pernah gambar 2D di atasnya.
+- **Detail per skala** (cara membangun benda di tiap jarak kamera):
+  - **Dari jauh:** siluet dan proporsi harus jelas — penonton langsung tahu bendanya apa, bukan sekadar kotak dan silinder. Bentuk keseluruhan mengikuti benda aslinya.
+  - **Saat dekat:** sambungan, ketebalan casing, material, dan titik putar kelihatan. Bagian yang bergerak dibuat sebagai komponen terpisah, supaya geraknya masuk akal (berputar pada porosnya, bergeser pada jalurnya, bukan seluruh bodi yang bergerak).
+  - **Saat mikro:** detail yang bekerja dibuat sebagai bentuk 3D, bukan cuma tekstur — misalnya gigi burr yang menyentuh biji kopi harus benar-benar ada sebagai geometri. Goresan halus dan keausan permukaan cukup pakai tekstur, supaya render tidak boros.
 - **Cahaya.** Lampu praktis hangat vs ambient dingin, bayangan nyata. Gradasi cahaya dikuantisasi jadi blok warna atau dither.
 - **Post.** Tilt-shift ringan dan grade boleh. Tanpa gradien halus, motion blur, atau bloom lebar: bloom hanya sebagai glow kecil yang dikuantisasi di sekitar percikan dan lampu.
 - **Yang menempel pada dunia (3D):** benda, komponen, percikan api, lampu, garis hazard, label nama pada benda.
@@ -70,7 +75,7 @@ Kamera 3D high 3/4 (elevasi ~30–35°), framing vertikal 9:16. HUD, plakat, ban
 | Pan sepanjang sumbu bongkar | mengikuti komponen yang terurai | exploded view |
 | Micro close-up | detail hingga skala mikro | mekanisme kecil yang hanya terbaca dari dekat (lihat tangga skala di bawah) |
 
-**Tangga skala.** Kamera boleh turun sampai mikro bila mekanismenya butuh — dan hanya bila butuh:
+**Tangga skala.** Kamera boleh turun sampai mikro bila mekanismenya butuh — dan hanya bila butuh. Cara membangun detail di tiap skala: lihat §2.
 
 | Skala | Isi frame | Contoh |
 |---|---|---|
@@ -113,6 +118,10 @@ Aturan skala mikro: voxel harus tetap terbaca sebagai pixel (nearest-neighbour, 
 - **Menyalin reel** (bor, 18V, 15360 RPM, "HOW DOES A DRILL WORK?"). Fix: benda, cerita, dan angka dari brief sendiri.
 - **Cut / fade / dissolve antar langkah.** Fix: transisi zoom — pergantian adegan selalu gerakan zoom, tidak pernah potongan.
 - **Zoom mikro tanpa konteks** (satu voxel memenuhi frame, penonton tidak tahu sedang melihat apa). Fix: label pembesaran di HUD + jangkar komponen di frame, tahan ≥ 1,8 dtk.
+- **Siluet jauh cuma kotak dan silinder** → penonton tidak tahu bendanya apa. Fix: bentuk keseluruhan mengikuti benda aslinya, proporsi benar.
+- **Bagian bergerak menyatu dengan bodi** → geraknya tidak masuk akal. Fix: komponen bergerak dibuat terpisah dengan titik putar / jalur yang jelas.
+- **Detail mikro cuma tekstur** (gigi burr cuma gambar di permukaan) → saat kamera mendekat, detailnya hilang. Fix: detail yang bekerja berupa bentuk 3D.
+- **Semua detail dimodel 3D** → render boros tanpa guna. Fix: goresan halus dan keausan cukup tekstur.
 
 ## 10. Engine
 
