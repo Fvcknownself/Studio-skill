@@ -8,6 +8,8 @@ Reel @engineeredwithin1, "How does a drill work" — 28 detik, 281,2rb likes, 27
 
 Grammar yang dipakai dari reel ini: cara membongkar (cross-section, exploded view, x-ray), HUD (label kecepatan + grafik batang + counter digital), dan ritme potong (hard cut, 1 langkah = 1 pertanyaan = 1 angka). Jangan copy bor, angka, teks, atau tata letak reel itu, dan jangan sebut namanya di film.
 
+> **Catatan 10 Des 2026 — gaya ini tidak lagi mengikuti hard cut reel:** transisi antar langkah diganti zoom kontinu tanpa cut, dan kamera boleh turun sampai skala mikro (STYLE.md §6). Observasi di bawah tetap apa adanya sebagai catatan reel referensi, bukan aturan yang diikuti. Film yang sudah jadi sebelum aturan ini (preview scene 1, film motor listrik) masih memakai hard cut.
+
 ### Transisi (terverifikasi dari tontonan penuh lewat browser, 8 Des 2026)
 - **Hard cut / snap cut dominan antar langkah** — adegan berubah total tanpa frame peralihan (misal WHAT SPINS IT? 256x SLOW RPM 00060 langsung ke WHY GEARS? 64x SLOW RPM 00240). RPM + faktor pelambatan melonjak tidak kontinu di titik itu (240→960). Tidak pernah tertangkap frame fade/dissolve/iris/wipe antar langkah.
 - **Geser horizontal / slide hanya di batas loop** kartu akhir ↔ kartu judul: di frame judul, tepi kanan selalu tampak selarik panel kartu akhir mengintip. Arah geser tidak terkonfirmasi — jangan diklaim.

@@ -1,7 +1,7 @@
 # Pixel Engineering — Style Prompt
 
 > Explainer mesin pixel art 3D: satu benda dibongkar lapis demi lapis di depan mata (cross-section, exploded view, x-ray) sementara HUD menghitung angka yang sedang dibahas, live. Satu pertanyaan per langkah, satu potongan, satu angka.
-> Referensi (grammar saja): reel @engineeredwithin1 "How does a drill work" (28 detik, 27 Nov 2026), https://www.instagram.com/reel/DgNncIuxUZg/ — ambil cara membongkar, HUD, dan ritme potongnya. Jangan copy bor, angka, teks, atau tata letak reel itu, dan jangan sebut namanya di film. Detail observasi ada di DEMO.md.
+> Referensi (grammar saja): reel @engineeredwithin1 "How does a drill work" (28 detik, 27 Nov 2026), https://www.instagram.com/reel/DgNncIuxUZg/ — ambil cara membongkar, HUD, dan ritme langkahnya. Jangan copy bor, angka, teks, atau tata letak reel itu, dan jangan sebut namanya di film. Detail observasi ada di DEMO.md.
 
 ## 1. Essence, and what it is not
 
@@ -12,6 +12,7 @@ Lima ciri yang membuat satu frame langsung terbaca sebagai gaya ini:
 3. **Angka adalah bukti.** HUD persisten (label kecepatan, grafik batang, counter digital) menghitung angka yang sedang dibahas dan berubah tiap langkah.
 4. **Pixel di ruang 3D.** Benda berupa voxel / sprite pixel bertekstur prosedural (nearest-neighbour) di adegan 3D dengan cahaya dan bayangan nyata; kamera high 3/4.
 5. **Komponen bergerak.** Roda gigi berputar, blok terurai sepanjang satu sumbu, pegas meregang, percikan api piksel beterbangan.
+6. **Satu take, tanpa cut.** Kamera tidak pernah memotong; tiap pergantian adegan adalah gerakan zoom (masuk, keluar, atau menembus komponen), dan detail boleh turun sampai skala mikro bila mekanismenya butuh.
 
 Bukan 16-bit Pixel RPG (tanpa dialog box / PARTY / system window, tanpa framebuffer terindeks: pixel di sini adalah sprite dan tekstur di ruang 3D, bukan LUT palet). Bukan 2.5D Pixel Art / hd-2d (mesin dan kamera 3D-nya sama, tapi grammar-nya engineering: HUD + plakat hazard + banner klaim + cross-section / exploded / x-ray, bukan chapter card serif + dialogue box + PARTY). Bukan blueprint (garis biru teknik tanpa warna dan HUD). Bukan video produk nyata (semua digambar). Bukan infografik statis (komponen harus bergerak).
 
@@ -52,27 +53,42 @@ Model teks gaya ini sendiri (bukan model Isometrik: tanpa subtitle perkata, tanp
 - **Stepped.** Tanpa motion blur dan tanpa easing halus pada komponen: potongan langsung, langkah tegas. Percikan api: posisi stepped deterministik.
 - **Yang bergerak:** roda gigi dan cincin berputar, komponen bergeser / terurai sepanjang satu sumbu, pegas meregang, counter naik / turun, grafik batang terisi sesuai angka.
 - **Easing hanya milik kamera** (lihat §6), tidak pernah komponen.
-- **Ritme:** cepat dan snappy, tiap langkah beberapa detik. 1 langkah = 1 pertanyaan = 1 potongan = 1 angka; jangan tumpuk dua potongan.
+- **Ritme:** cepat dan snappy, tiap langkah beberapa detik. 1 langkah = 1 pertanyaan = 1 pembongkaran = 1 angka; jangan tumpuk dua pembongkaran. Transisi antar langkah bukan potongan, melainkan zoom kamera (lihat §6).
 
 ## 6. Camera grammar
 
 Kamera 3D high 3/4 (elevasi ~30–35°), framing vertikal 9:16. HUD, plakat, banner, caption screen-space.
 
+**Satu take, tanpa cut.** Film ini satu pengambilan kontinu: tidak ada hard cut, snap cut, fade, dissolve, iris, atau wipe di mana pun — antar langkah maupun di dalam langkah. Setiap pergantian adegan adalah gerakan zoom kamera. Kamera tidak pernah diam: di dalam langkah pun kamera terus bergerak pelan (slow push-in / drift).
+
 | Move | What it expresses | Can serve |
 |---|---|---|
 | Wide high 3/4 | benda utuh sebelum dibongkar | pembuka; "ALL TOGETHER"; penutup |
-| Dolly-in ke komponen | fokus pada satu bagian yang dibahas | tiap beat baru; perkenalan komponen |
+| Zoom-in ke komponen | fokus pada satu bagian yang dibahas | tiap beat baru; perkenalan komponen |
+| Zoom-out dari detail | kembali ke konteks yang lebih besar | penutup langkah; transisi ke langkah berikut |
+| Zoom-through komponen | menembus satu lapisan ke lapisan berikutnya | cross-section / x-ray: zoom masuk ke dalam benda sampai lapisan luar memenuhi frame, lalu lapisan dalam muncul dari baliknya |
 | Pan sepanjang sumbu bongkar | mengikuti komponen yang terurai | exploded view |
-| Close-up penuh frame | detail yang menentukan | mekanisme kecil (chuck, pegas, rahang) |
+| Micro close-up | detail hingga skala mikro | mekanisme kecil yang hanya terbaca dari dekat (lihat tangga skala di bawah) |
 
-Aturan: dolly sepanjang spline monoton antar key dengan easeInOutCubic, tanpa overshoot, ~0,35 dtk per transisi; zoom harus terasa tapi objek tidak keluar frame / pecah. Antar langkah: **hard cut / snap cut**, tanpa fade / dissolve / iris / wipe. Di dalam langkah: bukan cut tapi animasi komponen. Geser horizontal hanya di batas loop kartu akhir ↔ kartu judul (selarik panel kartu akhir mengintip di tepi kanan frame judul). Kartu interstitial merah dipotong keras masuk dan keluar.
+**Tangga skala.** Kamera boleh turun sampai mikro bila mekanismenya butuh — dan hanya bila butuh:
+
+| Skala | Isi frame | Contoh |
+|---|---|---|
+| 0 — Wide | benda utuh | motor utuh di meja |
+| 1 — Komponen | satu komponen | rotor, gearbox, chuck |
+| 2 — Mekanisme | pertemuan dua komponen | gigi yang saling mengunci, pegas yang meregang |
+| 3 — Mikro | permukaan / celah / partikel | sisi gigi, serat kawat kumparan, kutub magnet, celah burr, partikel yang lolos |
+
+Aturan skala mikro: voxel harus tetap terbaca sebagai pixel (nearest-neighbour, tanpa blur) — jangan zoom sampai satu voxel memenuhi frame dan gambar jadi blok warna tanpa konteks. Tiap shot mikro wajib punya penanda skala: label pembesaran di HUD (misal "ZOOM 20×") dan satu jangkar yang dikenali (tepi komponen atau label nama tetap terlihat di frame). Tahan shot mikro ≥ 1,8 dtk supaya labelnya sempat dibaca — sama seperti aturan tahan teks §4.
+
+**Aturan transisi zoom.** Dolly / zoom sepanjang spline monoton antar key dengan easeInOutCubic, tanpa overshoot. Transisi zoom 0,8–1,2 dtk (lebih panjang dari dolly biasa, karena zoom adalah transisinya, bukan sekadar gerakan kamera); zoom harus terasa tapi objek tidak keluar frame / pecah. Pergantian lapisan disembunyikan di titik zoom terdalam — saat frame penuh oleh permukaan komponen, lapisan berikutnya muncul dari baliknya tanpa terlihat potongan. Spanduk langkah dan angka HUD berganti di titik yang sama, supaya pergantian teks tersembunyi di balik gerakan. Kartu interstitial merah masuk dan keluar lewat zoom juga (kamera zoom ke bidang merah sampai memenuhi frame, lalu zoom keluar ke adegan berikut). Loop kartu akhir ↔ kartu judul: zoom-out kembali ke wide judul, bukan geser horizontal.
 
 ## 7. Sound palette
 
 **Tanpa voice-over.** Penjelasan sepenuhnya lewat teks di layar. Musik + SFX saja.
 
 - Musik latar bertempo tetap sebagai alas.
-- SFX per aksi, dipasang tepat di titik hard cut: klik saat counter berubah, denting logam saat komponen terurai, deru saat mengebor / berputar, gesekan singkat saat percikan.
+- SFX per aksi, dipasang tepat di titik zoom terdalam (saat frame penuh oleh komponen / pergantian langkah): klik saat counter berubah, denting logam saat komponen terurai, deru saat mengebor / berputar, gesekan singkat saat percikan.
 - Belum terverifikasi dari reel referensi (jangan diklaim sebagai observasi): tempo, instrumen, sinkronisasi potongan dengan ketukan, SFX asli. Poin di atas adalah rekomendasi desain.
 
 ## 8. Native moves
@@ -89,13 +105,14 @@ Aturan: dolly sepanjang spline monoton antar key dengan easeInOutCubic, tanpa ov
 ## 9. Pitfalls of the medium
 
 - **Menjelaskan tanpa membongkar** → tanpa cross-section / exploded / x-ray ini cuma pixel art biasa. Fix: tiap langkah wajib punya satu pembongkaran.
-- **Dua potongan dalam satu langkah** → penonton bingung. Fix: 1 langkah = 1 potongan = 1 angka.
+- **Dua pembongkaran dalam satu langkah** → penonton bingung. Fix: 1 langkah = 1 pembongkaran = 1 angka.
 - **HUD mati** (angka tidak berubah mengikuti pembahasan). Fix: tiap langkah mengubah label, counter, dan grafik.
 - **Paragraf di layar.** Fix: label + garis penunjuk.
 - **Gradien halus / bloom lebar / motion blur** menghancurkan pixel. Fix: blok warna atau dither.
 - **Voice-over.** Gaya ini tanpa VO; teks yang menjelaskan.
 - **Menyalin reel** (bor, 18V, 15360 RPM, "HOW DOES A DRILL WORK?"). Fix: benda, cerita, dan angka dari brief sendiri.
-- **Fade / dissolve antar langkah.** Fix: hard cut.
+- **Cut / fade / dissolve antar langkah.** Fix: transisi zoom — pergantian adegan selalu gerakan zoom, tidak pernah potongan.
+- **Zoom mikro tanpa konteks** (satu voxel memenuhi frame, penonton tidak tahu sedang melihat apa). Fix: label pembesaran di HUD + jangkar komponen di frame, tahan ≥ 1,8 dtk.
 
 ## 10. Engine
 
@@ -106,8 +123,8 @@ Jalan di mesin Three.js / WebGL (post tilt-shift) dengan pola proyek Lemo: `wind
 Kamu memutuskan benda, jumlah langkah (3–5), urutan pertanyaan, angka HUD, opening, ending, jalur kamera, dan musik. Contoh, semuanya jauh dari demo:
 
 - Structures: **bongkar dari luar ke dalam** (tiap langkah satu lapisan lebih dalam, angka makin besar); **satu angka, lima pertanyaan** (satu besaran naik terus dari langkah ke langkah); **tebak sebelum lihat** (spanduk pertanyaan dulu, jawaban terurai setelahnya).
-- Openings: **benda utuh bekerja** (wide, percikan, counter sudah jalan); **hanya HUD dan plakat** (benda masuk lewat hard cut); **close-up bagian paling cepat** (lalu mundur ke wide).
-- Endings: **menyatu kembali** (komponen kembali jadi benda utuh, counter di nilai puncak); **kembali x-ray saat bekerja** (klimaks angka tertinggi); **close-up kerja nyata** (benda melakukan tugas aslinya, banner angka).
+- Openings: **benda utuh bekerja** (wide, percikan, counter sudah jalan); **hanya HUD dan plakat** (benda masuk lewat zoom-in dari plakat); **close-up bagian paling cepat** (lalu mundur ke wide).
+- Endings: **menyatu kembali** (komponen kembali jadi benda utuh, counter di nilai puncak); **kembali x-ray saat bekerja** (klimaks angka tertinggi); **close-up kerja nyata** (benda melakukan tugas aslinya, banner angka); **zoom-out dari shot mikro terdalam kembali ke benda utuh**.
 
 ---
 
