@@ -40,7 +40,7 @@ Claude (Pak Gun): export -> project/out.mp4 | preview -> 3 frame still | zip -> 
 Kamu: revisi? -> Rini teruskan ke kru yang bersangkutan saja
 ```
 
-Hanya 2 ronde tanya dalam satu video: ronde 1 = style + output (export / preview / zip) — hanya yang belum kamu sebut di pesanan; ronde 2 = suara siapa. Konsep, naskah, storyboard, contact sheet, dan VO tidak perlu disetujui dulu — dikerjakan terus sampai output selesai. Output ditentukan sebelum kerja berat: zip = jangan render apa-apa; preview = cukup 3 frame; export = langsung render MP4 tanpa preview wajib. Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi default 15 detik.
+Hanya 2 ronde tanya dalam satu video: ronde 1 = style + output (export / preview / zip) — hanya yang belum kamu sebut di pesanan; ronde 2 = suara siapa. Konsep, naskah, storyboard, contact sheet, dan VO tidak perlu disetujui dulu — dikerjakan terus sampai output selesai. Output ditentukan sebelum kerja berat: zip = jangan render apa-apa; preview = cukup 3 frame; export = langsung render MP4 tanpa preview wajib. Rasio default dari platform: Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080. Durasi: sesuai pesanan, tanpa default dan tanpa batas maksimal.
 
 ## Bank style (7 gaya, 1 gaya per video)
 

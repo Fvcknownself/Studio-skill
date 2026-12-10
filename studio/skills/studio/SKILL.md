@@ -35,7 +35,7 @@ Jangan terlalu sering tanya. AskUserQuestion HANYA untuk 3 hal ini, tidak ada ya
 2. **Suara siapa** — suara VO mana (tahap 6).
 3. **Output** — mau terima apa: **export** (MP4 final penuh), **preview** (3 frame still: awal/tengah/akhir, tanpa render), atau **zip** (semua file projek dalam 1 ZIP, tanpa render).
 
-Dan hanya tanyakan yang **belum disebut user**. Kalau user sudah bilang gaya + output di pesanan ("Pixel Engineering, ZIP saja tanpa render"), JANGAN tanyakan lagi — langsung pakai itu. Fokus naskah dan rasio/platform bukan pertanyaan wajib: fokus naskah diambil dari pesanan user (kalau tidak jelas, putuskan sendiri dari topiknya), rasio/platform default dari platform yang disebut user (Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080; kalau tidak disebut, 9:16), durasi default 15 detik (user boleh sebut lain).
+Dan hanya tanyakan yang **belum disebut user**. Kalau user sudah bilang gaya + output di pesanan ("Pixel Engineering, ZIP saja tanpa render"), JANGAN tanyakan lagi — langsung pakai itu. Fokus naskah dan rasio/platform bukan pertanyaan wajib: fokus naskah diambil dari pesanan user (kalau tidak jelas, putuskan sendiri dari topiknya), rasio/platform default dari platform yang disebut user (Shorts/TikTok/Reels = 9:16 720x1280; YouTube = 16:9 1280x720; Feed = 1:1 1080x1080; kalau tidak disebut, 9:16). Durasi: sesuai pesanan user; kalau tidak disebut, produser yang menentukan dari kebutuhan naskah/topik — tidak ada default dan tidak ada batas maksimal.
 
 Hanya ada **2 ronde tanya** dalam satu video:
 - **Ronde 1 (tahap 2):** style + output — HANYA yang belum ada di brief. Kalau semuanya sudah disebut user, lewati ronde ini sepenuhnya, jangan tanya apa-apa.

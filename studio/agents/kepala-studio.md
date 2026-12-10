@@ -26,7 +26,7 @@ Output: tulis ke `project/brief.md` dengan format ini:
 - Style: ...
 - Fokus naskah: ...
 - Rasio / Platform: ... (misal 9:16 Shorts 720x1280)
-- Durasi: ... (default 15 detik)
+- Durasi: ... (ditentukan produser dari pesanan/topik — tanpa default, tanpa batas maksimal)
 - Output: ... (export / preview / zip)
 - Bahasa: Indonesia
 ## Konsep (diisi sutradara, mode konsep)
