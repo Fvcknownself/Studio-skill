@@ -9,7 +9,7 @@ Lima ciri yang membuat satu frame langsung terbaca sebagai gaya ini:
 
 1. **Satu benda, dibongkar.** Subjek film (mesin, alat, sistem) digambar besar di tengah dengan shading blok sederhana; tiap langkah membuka satu lapisan.
 2. **Gelap vs kuning sinyal.** Latar navy nyaris hitam, benda dan HUD kuning menyala, satu aksen merah untuk klaim paling berani.
-3. **Angka adalah bukti.** HUD persisten (label kecepatan, grafik batang, counter digital) menghitung angka yang sedang dibahas dan berubah tiap langkah.
+3. **Angka adalah bukti.** HUD persisten (label kecepatan, grafik batang, counter digital) menghitung angka yang sedang dibahas dan berubah tiap langkah. Satu adegan membuktikan satu hal; angka HUD hanya tampil kalau relevan dengan hal itu dan ada dasarnya (dari brief atau terverifikasi) — bukan angka dekoratif.
 4. **Pixel di ruang 3D.** Benda berupa voxel / sprite pixel bertekstur prosedural (nearest-neighbour) di adegan 3D dengan cahaya dan bayangan nyata; kamera high 3/4.
 5. **Komponen bergerak.** Roda gigi berputar, blok terurai sepanjang satu sumbu, pegas meregang, percikan api piksel beterbangan.
 6. **Satu take, tanpa cut.** Kamera tidak pernah memotong; tiap pergantian adegan adalah gerakan zoom (masuk, keluar, atau menembus komponen), dan detail boleh turun sampai skala mikro bila mekanismenya butuh.
@@ -44,7 +44,7 @@ Model teks gaya ini sendiri (bukan model Isometrik: tanpa subtitle perkata, tanp
 - **Banner klaim:** spanduk merah di bawah plakat judul, teks putih kapital, 1 baris. Hanya bila ada angka yang layak dibanggakan.
 - **Judul langkah:** spanduk + nomor langkah dalam lingkaran merah (1–5), selalu berbentuk pertanyaan kapital, 1 baris.
 - **Label komponen:** kapital kecil + garis penunjuk / panah ke komponen.
-- **HUD:** label kecepatan kotak kuning/hitam kiri atas; counter digital 5 digit kanan atas; grafik batang vertikal di tengah.
+- **HUD:** label kecepatan kotak kuning/hitam kiri atas; counter digital 5 digit kanan atas; grafik batang vertikal di tengah. Angka HUD hanya tampil kalau relevan dengan hal yang dibuktikan adegan itu dan ada dasarnya (dari brief atau terverifikasi) — jangan tempel angka dekoratif.
 - **Watermark:** "@fvcknownself" kecil di area HUD, bukan di tengah frame.
 - Penjelasan lewat potongan + label, bukan paragraf. Tahan teks sesuai aturan baca: ≥ 1,8 dtk.
 
@@ -53,13 +53,13 @@ Model teks gaya ini sendiri (bukan model Isometrik: tanpa subtitle perkata, tanp
 - **Stepped.** Tanpa motion blur dan tanpa easing halus pada komponen: potongan langsung, langkah tegas. Percikan api: posisi stepped deterministik.
 - **Yang bergerak:** roda gigi dan cincin berputar, komponen bergeser / terurai sepanjang satu sumbu, pegas meregang, counter naik / turun, grafik batang terisi sesuai angka.
 - **Easing hanya milik kamera** (lihat §6), tidak pernah komponen.
-- **Ritme:** cepat dan snappy, tiap langkah beberapa detik. 1 langkah = 1 pertanyaan = 1 pembongkaran = 1 angka; jangan tumpuk dua pembongkaran. Transisi antar langkah bukan potongan, melainkan zoom kamera (lihat §6).
+- **Ritme:** cepat dan snappy, tiap langkah beberapa detik. Satu adegan, satu hal yang dibuktikan. 1 langkah = 1 pertanyaan = 1 pembongkaran = 1 angka; jangan tumpuk dua pembongkaran. Transisi antar langkah bukan potongan, melainkan zoom kamera (lihat §6).
 
 ## 6. Camera grammar
 
 Kamera 3D high 3/4 (elevasi ~30–35°), framing vertikal 9:16. HUD, plakat, banner, caption screen-space.
 
-**Satu take, tanpa cut.** Film ini satu pengambilan kontinu: tidak ada hard cut, snap cut, fade, dissolve, iris, atau wipe di mana pun — antar langkah maupun di dalam langkah. Setiap pergantian adegan adalah gerakan zoom kamera. Kamera tidak pernah diam: di dalam langkah pun kamera terus bergerak pelan (slow push-in / drift).
+**Satu take, tanpa cut.** Film ini satu pengambilan kontinu: tidak ada hard cut, snap cut, fade, dissolve, iris, atau wipe di mana pun — antar langkah maupun di dalam langkah. Setiap perpindahan adegan adalah zoom mulus yang nyambung — kamera bergerak dari adegan sebelumnya langsung ke adegan berikut tanpa putus. Zoom-nya mulus (easeInOutCubic, tanpa hentakan). Setelah zoom selesai, kamera boleh diam (hold) supaya cara kerjanya kebaca — kamera bergerak lagi hanya kalau mekanismenya memang bergerak atau perlu diikuti.
 
 | Move | What it expresses | Can serve |
 |---|---|---|
@@ -77,7 +77,7 @@ Kamera 3D high 3/4 (elevasi ~30–35°), framing vertikal 9:16. HUD, plakat, ban
 | 0 — Wide | benda utuh | motor utuh di meja |
 | 1 — Komponen | satu komponen | rotor, gearbox, chuck |
 | 2 — Mekanisme | pertemuan dua komponen | gigi yang saling mengunci, pegas yang meregang |
-| 3 — Mikro | permukaan / celah / partikel | sisi gigi, serat kawat kumparan, kutub magnet, celah burr, partikel yang lolos |
+| 3 — Mikro | permukaan / celah / partikel | sisi gigi, serat kawat kumparan, kutub magnet, celah burr, titik gigi burr menyentuh biji kopi, partikel yang lolos |
 
 Aturan skala mikro: voxel harus tetap terbaca sebagai pixel (nearest-neighbour, tanpa blur) — jangan zoom sampai satu voxel memenuhi frame dan gambar jadi blok warna tanpa konteks. Tiap shot mikro wajib punya penanda skala: label pembesaran di HUD (misal "ZOOM 20×") dan satu jangkar yang dikenali (tepi komponen atau label nama tetap terlihat di frame). Tahan shot mikro ≥ 1,8 dtk supaya labelnya sempat dibaca — sama seperti aturan tahan teks §4.
 
@@ -98,7 +98,7 @@ Aturan skala mikro: voxel harus tetap terbaca sebagai pixel (nearest-neighbour, 
 - **X-ray.** Bodi tembus pandang, mesin tetap jalan. *Fits content like:* alat bertenaga baterai; ponsel; mesin cuci; mesin poles listrik.
 - **HUD counter.** Counter 5 digit + grafik batang terisi + label kecepatan / faktor pelambatan, berubah tiap langkah. *Fits content like:* RPM; tekanan; suhu; daya; jumlah putaran per detik.
 - **Satu pertanyaan per langkah.** Judul langkah selalu pertanyaan ("APA YANG MEMUTARNYA?").
-- **Klaim angka.** Banner merah untuk angka yang layak dibanggakan.
+- **Klaim angka.** Banner merah untuk angka yang layak dibanggakan dan ada dasarnya.
 - **Sorotan.** Lingkaran sorotan putih / elips orbit putus-putus tiap kali komponen baru diperkenalkan; garis putus-putus kuning untuk orbit / gerak putar.
 - **Percikan api piksel** tiap kali komponen kerja menyentuh logam / permukaan.
 
