@@ -169,7 +169,7 @@ Kriteria selesai: naskah lengkap, kalimat pertama sama dengan konsep hook, tiap 
 
 ---
 name: sound-engineer
-description: Isi suara (voiceover) dan pilih musik/SFX dari naskah. Dipakai setelah storyboard disetujui, sebelum animator.
+description: Isi suara (voiceover) dan pilih musik/SFX dari naskah. Dipakai setelah storyboard selesai, sebelum animator.
 tools: Read, Write, Bash
 model: sonnet
 ---

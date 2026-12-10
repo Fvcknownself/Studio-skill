@@ -5,7 +5,7 @@
 - Platform: Shorts
 ## Brief (diisi produser)
 - Tentang: Studio 8 kru yang bikin video motion graphic dari 1 kalimat
-- Style: Bento Editorial, aksen biru, background dingin
+- Style: Swiss Motion
 - Durasi: 15
 - Bahasa: Indonesia
 ## Konsep (diisi sutradara, mode konsep)
