@@ -54,6 +54,7 @@ Bukan kartun vector yang licin (tidak ada garis outline hitam tebal atau warna f
 - Framing: 1 figur utama ~1/4 tinggi frame di tengah; figur kecil (kru) ~1/10 tinggi frame saat berbaris.
 - Set selalu punya 3 lapis: dinding belakang (kertas), meja tengah (kayu), figur di depan meja. Jangan biarkan figur melayang tanpa meja di bawahnya.
 - Depth: bayangan lembut di bawah tiap figur dan di bawah meja — bayangan itu yang membuat clay terasa duduk di set, bukan ditempel.
+- **Zoom-in per beat — aturan kamu 7 Des 2026 ~22:26 WIB:** tiap ganti scene — atau ganti beat narasi di dalam satu scene — kamera zoom-in ke objek yang sedang dibahas. Di gaya ini zoom-nya stepped seperti semua gerak clay: melompat tiap 0,25 detik mengikuti langkah pose, bukan meluncur halus. Zoom bertahap per beat; zoom harus terasa tapi tidak sampai objek keluar frame / pecah.
 - Komposisi per scene:
   - Scene 1: Pak Raka besar di tengah, 8 kru kecil berbaris di belakang di atas meja.
   - Scene 2: 1 figur kecil sendirian di tengah meja gelap, laptop menyala, ruang kosong di sekelilingnya.

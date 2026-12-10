@@ -84,19 +84,11 @@ karakter.
 - Judul: slab serif tebal (Georgia bold sebagai pengganti Alfa Slab
   One) — tinta di atas pelat warna yang meleset (offset plate).
   Subjudul: sans geometris, letter-spacing lebar, huruf kapital.
-- **Model teks gaya ini BELUM ditetapkan — 4 jenis teks Isometrik tidak
-  berlaku di sini.** Koreksi kamu 7 Des 2026 ~22:10 WIB: 4 jenis teks
-  (Judul nempel di scene, Callout card ease, Subtitle perkata MarginL/R=140
-  maks 20 karakter MarginV=465, Watermark pojok bawah kanan) itu HANYA
-  untuk gaya 3D Isometrik, BUKAN untuk semua gaya. Jangan terapkan model
-  itu ke Cartoon. Model teks Cartoon yang beneran akan ditentukan kamu
-  nanti, terpisah.
-- Sementara itu, teks di preview ini memakai yang natural buat gaya
-  kartun ala Lemo `midcentury-toon`: judul slab di atas pelat warna
-  (bagian dari scene), dan **caption card** — slab kertas membulat
-  dengan border tinta tipis + bintang kecil di ujungnya, di bawah-tengah,
-  teks dialog 2 baris. Tanpa subtitle perkata, tanpa callout card,
-  tanpa watermark.
+- **Model teks gaya ini — ditetapkan dari yang natural di preview (11 Des 2026):** 4 jenis teks Isometrik TIDAK berlaku di sini (koreksi kamu 7 Des 2026 ~22:10 WIB: model itu HANYA untuk 3D Isometrik). Model Cartoon:
+  1. **Judul slab** — judul serif tebal di atas pelat warna yang meleset (offset plate), bagian dari scene, maksimal 6 kata.
+  2. **Caption card** — slab kertas membulat, border tinta tipis + bintang kecil di ujungnya, di bawah-tengah, teks dialog 2 baris.
+  3. **Subjudul** — sans geometris, letter-spacing lebar, huruf kapital.
+  Tanpa subtitle perkata, tanpa callout card (Isometrik), tanpa watermark.
 - Teks layar maksimal 6 kata untuk Judul.
 
 ## 4. Gerak
@@ -132,6 +124,7 @@ karakter.
   - Beat C 2,0–3,0: zoom lebih dekat ke Raka + kertasnya (scale 1,90,
     fokus (430,720) — di antara kepala dan kertas supaya keduanya
     tetap di frame).
+- **Film strict (Lemo `core/render` + `toon.js`) memakai zoom yang sama:** tabel zoom per beat di atas berlaku juga untuk film strict — push-in halus 1,00→1,05 di demo Lemo bukan aturan Studio; di film strict, zoom per beat harus terasa seperti di preview bank.
 - Gerakan yang BOLEH: slow push (mengumpulkan mata), iris lewat medali,
   round call-out dengan leader line, tilt mengikuti jari yang menunjuk,
   colour-block wipe (membalik halaman manual), pull-back ke denah.
@@ -221,6 +214,4 @@ pakai engine Lemo beneran, ganti mesinnya ke `core/render` + `toon.js`.
   sampai ke kertas); figur kru kecil (~90 px, wajah hanya 2 titik +
   senyum — terbaca sebagai orang, bukan wajah detail); tanpa
   suara/musik; baru scene 1 (3 detik), scene 2-4 belum dibuat.
-- Model teks Cartoon BELUM ditetapkan (lihat §3a) — preview memakai
-  teks natural kartun (judul slab + caption card), bukan model
-  Isometrik.
+- Model teks Cartoon ditetapkan 11 Des 2026 dari yang natural di preview (lihat §3a: judul slab + caption card + subjudul), bukan model Isometrik.

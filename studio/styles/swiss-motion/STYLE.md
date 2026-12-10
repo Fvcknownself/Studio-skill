@@ -107,17 +107,12 @@ yang relevan. Kertas kosong bukan latar.
   ~−2% pada ukuran ≥ 90 px. Headline boleh lowercase. Flush-left,
   ragged-right; semua di garis grid; white space besar adalah bagian layout.
 - Angka raksasa **optically flush-left** (kurangi bearing kiri glyph).
-- **Model teks gaya ini BELUM ditetapkan — 4 jenis teks Isometrik tidak
-  berlaku di sini.** Koreksi kamu 7 Des 2026 ~22:10 WIB: 4 jenis teks
-  (Judul nempel di scene, Callout card ease, Subtitle perkata MarginL/R=140
-  maks 20 karakter MarginV=465, Watermark pojok bawah kanan) itu HANYA
-  untuk gaya 3D Isometrik, BUKAN untuk semua gaya. Jangan terapkan model
-  itu ke Swiss Motion. Model teks Swiss Motion yang beneran akan ditentukan
-  kamu nanti, terpisah.
-- Sementara itu, teks di preview ini memakai yang natural buat gaya Swiss:
-  tipografi besar di grid, teks grafis datar sebagai bagian layout
-  (judul flush-left, label sel grid, catatan teknis kecil) — tanpa subtitle
-  perkata, tanpa callout card, tanpa watermark.
+- **Model teks gaya ini — ditetapkan dari yang natural di preview (11 Des 2026):** 4 jenis teks Isometrik TIDAK berlaku di sini (koreksi kamu 7 Des 2026 ~22:10 WIB: model itu HANYA untuk 3D Isometrik). Model Swiss Motion:
+  1. **Judul** — tipografi besar flush-left di grid, maksimal 6 kata.
+  2. **Label sel** — nomor + nama kru di kiri sel, figur di kanan sel.
+  3. **Catatan teknis** — teks kecil abu-abu, catatan/angka pendukung, di garis grid.
+  4. **Angka raksasa** — optically flush-left, sebagai penekanan/chapter.
+  Tanpa subtitle perkata, tanpa callout card, tanpa watermark.
 - Teks layar maksimal 6 kata untuk Judul.
 
 ## 4. Gerak

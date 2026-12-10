@@ -1,4 +1,4 @@
-# 2.5D Pixel Art — Style Pakem Studio (satu-satunya gaya di bank)
+# 2.5D Pixel Art — Style Pakem Studio
 
 > Sprite pixel buatan tangan yang berdiri seperti potongan kertas di dalam diorama 3D yang diterangi dan berkabut, diambil dari sudut atas 3/4 lewat lensa tilt-shift: dunia mainan di mana setiap lampu melempar bayangan nyata.
 > Sumber aturan: `<folder-lemo-opuscar>/styles/hd-2d/STYLE.md` (Lemo-Opuscar). Gaya ini dan demonya tidak ada hubungan dengan Square Enix; jangan pakai "HD-2D" sebagai judul/brand di film, dan jangan pakai karakter/tempat/logo/musik Octopath Traveler.
@@ -45,6 +45,7 @@ Selalu lihat **ke bawah** ke dunia (jangan pernah eye level). Setiap jalur kamer
 - Turun rendah dan dekat saat figur berlutut/berhenti — untuk momen personal.
 - Pull-back naik, fokus pindah dari figur ke objek — untuk akibat / sistem menyala.
 - Framing: karakter ~1/12–1/8 tinggi frame; pita tajam mengikuti tinggi subjek di layar (dibatasi 0,2–0,8 layar). Transisi: fade pendek ke hitam atau cut antar set; jangan pakai wipe / spin 3D.
+- **Zoom-in per beat — aturan kamu 7 Des 2026 ~22:26 WIB:** tiap ganti scene — atau ganti beat narasi di dalam satu scene — kamera zoom-in (dolly / push pelan, pita fokus mengikuti) ke objek yang sedang dibahas. Zoom bertahap per beat, bukan satu zoom terus-menerus; zoom harus terasa tapi tidak sampai objek keluar frame / pecah. Di gaya ini zoom-nya halus setiap frame (bukan stepped) — beda dengan sprite yang stepped.
 
 ## 6. Native moves (pakai yang ceritanya butuh)
 
